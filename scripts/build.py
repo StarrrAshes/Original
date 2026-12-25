@@ -159,9 +159,10 @@ def parity_file(t, model, count=200):
         ban = backtest.postban(model, t.picks[rows, side], t.picks[rows, 1 - side], 1 - side)[0]
         name = lambda ids: [t.heroes[i] for i in ids]
         top = np.argsort(-score, kind="stable")[:5]
+        likely = np.argsort(-enemy, kind="stable")[:3]
         cases.append({"side": side, "slot": slot, "mine": name(mine[0]), "foes": name(foes[0]),
                       "out": name(np.flatnonzero(t.prebanned[row])), "top": name(top), "scores": score[top].round(4).tolist(),
-                      "next": name(np.argsort(-enemy, kind="stable")[:3]),
+                      "next": name(likely), "nextScores": enemy[likely].round(4).tolist(),
                       "full": [name(t.picks[row, side]), name(t.picks[row, 1 - side])], "ban": int(ban)})
     return cases
 

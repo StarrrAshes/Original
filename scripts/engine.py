@@ -154,8 +154,9 @@ class Model:
         rate = self.pick_n.sum((0, 1)) / (2 * total)  # chance that one team has the hero
         c = 8
         chance = 2 * total * np.outer(rate, rate)
-        self.with_lift = np.log((co + c) / (chance + c))
-        self.vs_lift = np.log((vers + c) / (chance + c))
+        # Capped so that growing data can never exceed what the website's file format holds.
+        self.with_lift = np.clip(np.log((co + c) / (chance + c)), -6, 6)
+        self.vs_lift = np.clip(np.log((vers + c) / (chance + c)), -6, 6)
         self.prior = np.log((self.pick_n + 0.02) / (total + 0.02 * H))  # 2,5,H
         self.beta = np.array([1.0, 1.0, 1.0, 1.0])
         self.gamma = np.array([1.0, 1.0])
@@ -253,6 +254,7 @@ def blend(count, beta, joint, share=0.5):
     """Average the two versions. Both use the same factors, so the result is one ordinary model."""
     for i, k in enumerate(("base", "synergy", "matchup", "banned")):
         setattr(count, k, (1 - share) * beta[i] * getattr(count, k) + share * getattr(joint, k))
+    count.synergy, count.matchup = np.clip(count.synergy, -3, 3), np.clip(count.matchup, -3, 3)
     count.beta = np.ones(4)
     return count
 
