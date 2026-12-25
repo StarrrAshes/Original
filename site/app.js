@@ -42,7 +42,7 @@ let draft = store.get("draft", null) || fresh();
 
 function fresh(first = store.get("first", 0)) {
   // first: 0 when I pick first. picks/bans hold hero codes; steps is the undo history.
-  return { first, picks: { me: Array(5).fill(null), foe: Array(5).fill(null) }, bans: { me: [null, null], foe: [null, null] }, skip: false, active: null, steps: [] };
+  return { first, picks: { me: Array(5).fill(null), foe: Array(5).fill(null) }, bans: { me: [null, null], foe: [null, null] }, skip: false, active: null, steps: [], post: {} };
 }
 const has = code => !missing.has(code);
 const onServer = code => engine.m.keep[code] !== 0;
@@ -83,13 +83,14 @@ function place(code) {
 }
 function clear(kind, who, i) {
   draft[kind][who][i] = null;
+  draft.post = {};
   draft.steps = draft.steps.filter(s => !(s.kind === kind && s.who === who && s.i === i));
   draft.active = { kind, who, i };
   render();
 }
 function undo() {
   const last = draft.steps.pop();
-  if (last) { draft[last.kind][last.who][last.i] = null; draft.active = null; }
+  if (last) { draft[last.kind][last.who][last.i] = null; draft.active = null; draft.post = {}; }
   else draft.skip = false;
   render();
 }
@@ -138,6 +139,42 @@ function tile(code, lines) {
   return el("button", { onclick: () => place(code) }, face(code), nameOf(code), ...lines.map(t => el("span", { class: "sub" }, t)));
 }
 
+// ---- after the draft: goal, whom to attack, whom to protect
+function tipCard(label, code, why) {
+  return el("div", { class: "pick tip" }, el("span", { class: "face" }, face(code)),
+    el("div", {}, el("p", { class: "label" }, label), el("p", { class: "name" }, nameOf(code)), el("p", { class: "why" }, why)));
+}
+
+function gamePlan(guess) {
+  const box = el("section", {}, el("h2", {}, "Game plan"));
+  if (!engine.m.plan) {
+    box.append(el("p", { class: "note" }, `No fight results for ${SERVERS[server]} yet. They build up with the daily updates.`));
+    return box;
+  }
+  const post = { me: draft.post?.me ?? guess.me, foe: draft.post?.foe ?? guess.foe };
+  const left = who => draft.picks[who].filter((_, i) => i !== post[who]);
+  const row = who => el("div", { class: `left ${who}`, role: "group", "aria-label": who === "me" ? "My banned hero" : "Enemy's banned hero" },
+    el("span", {}, who === "me" ? "Me" : "Enemy"), ...draft.picks[who].map((code, i) => el("button", {
+      class: post[who] === i ? "out" : "", "aria-pressed": String(post[who] === i), disabled: i === PROTECTED, title: nameOf(code), "aria-label": `${nameOf(code)} banned`,
+      onclick: () => { draft.post = { ...post, [who]: i }; render(); },
+    }, face(code))));
+  const H = engine.m.plan.heroes, p = engine.plan(left("me"), left("foe")), of = ([n, w]) => pct(w / n);
+  const lose = ([n, w]) => pct(1 - w / n), fights = h => `${(h.hit[0] + h.rest[0]).toLocaleString()} fights`;
+  const team = p.team === "mine" ? "Your" : "Their", numbers = `${team} heroes win ${of(p.short)} of short fights and ${of(p.long)} of long ones.`;
+  const goal = { fast: ["Win fast", numbers + " Press early and don't let it drag on."], slow: ["Outlast them", numbers + " Stay alive and let it go long."],
+    even: [p.target ? `Take down ${nameOf(p.target)}` : "No clear plan", "Short or long makes no clear difference here."] }[p.goal];
+  box.append(el("p", { class: "note" }, "Greyed out means banned. Tap the hero that really got banned."), row("me"), row("foe"),
+    el("div", { class: "goal" }, el("p", { class: "label" }, "Goal"), el("p", { class: "name" }, goal[0]), el("p", { class: "why" }, goal[1])));
+  if (p.target) {
+    const h = H[p.target];
+    box.append(tipCard("Attack first", p.target, p.sure ? `Teams that focused ${nameOf(p.target)} won ${of(h.hit)}, the others ${of(h.rest)} (${fights(h)}).`
+      : `No clear target in past fights. This one deals ${pct(h.dealt)} of its team's damage.`));
+  }
+  if (p.last) box.append(tipCard("Leave for last", p.last, `Teams that focused ${nameOf(p.last)} won only ${of(H[p.last].hit)}, the others ${of(H[p.last].rest)} (${fights(H[p.last])}).`));
+  if (p.protect) box.append(tipCard("Protect", p.protect, `Its team wins ${lose(H[p.protect].hit)} when it takes more hits than usual, ${lose(H[p.protect].rest)} when not (${fights(H[p.protect])}).`));
+  return box;
+}
+
 function advice(slot) {
   const box = $("advice"), parts = [], mine = team("me"), foes = team("foe"), out = banned();
   if (slot?.kind === "bans") {
@@ -155,6 +192,7 @@ function advice(slot) {
         el("div", { class: "pick" }, el("span", { class: "face" }, face(best.code)), el("div", {}, el("p", { class: "name" }, `Ban ${nameOf(best.code)}`, lowBadge(best.n)), el("p", { class: "why" }, why))),
         risk ? el("p", { class: "note" }, `They will most likely ban your ${nameOf(risk.code)} (banned ${pct(risk.risk)} of the time). Third picks can't be banned.`) : null));
     }
+    if (mine.length === 5) parts.push(gamePlan({ me: risk?.slot, foe: best?.slot }));
   }
   const mySlot = slot?.kind === "picks" && slot.who === "me" ? slot.i : nextFor("me");
   const foeSlot = slot?.kind === "picks" && slot.who === "foe" ? slot.i : nextFor("foe");
@@ -294,6 +332,7 @@ function about() {
       ? `Foundry: built from ${here.matches.toLocaleString()} matches of its top 100 players, ${here.oldest.slice(0, 10)} to ${here.newest.slice(0, 10)}. Heroes nobody there has are hidden until one is picked in a match; search still finds them. Limited heroes count for less the more rarely Foundry players pick them, and so do heroes with under 30 games there.`
       : `Built from ${here.matches.toLocaleString()} matches of the top 100 players on Global, Korea, Asia, Japan and Europe, ${here.oldest.slice(0, 10)} to ${here.newest.slice(0, 10)}. These servers play each other, so they share the same advice.`),
     t.engine.top5.win_rate !== null && t.simple.top5.win_rate !== null ? el("p", {}, `Tested on the newest ${t.test.toLocaleString()} matches. ${line("This engine", t.engine)} ${line("Highest win rate only", t.simple)}`) : null,
+    here.plan ? el("p", {}, `Attack target tested on the newest ${here.plan.test.toLocaleString()} fights: teams that focused it won ${pct(here.plan.focused.win_rate)}, the others ${pct(here.plan.not.win_rate)}.`) : null,
     el("p", {}, "It only recommends picks and never touches the game. Not affiliated with Smilegate. Images belong to Smilegate and load from the official site."));
 }
 
