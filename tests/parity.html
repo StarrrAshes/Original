@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Engine check</title>
+<!-- Serve the project folder and open /tests/parity.html: the website's engine must give the tested engine's answers. -->
+<pre id="out">running</pre>
+<script type="module">
+import { Engine } from "../site/engine.js";
+const get = async f => (await fetch(f, { cache: "no-store" })).json();
+const [model, cases] = await Promise.all([get("../site/data/model.json"), get("parity.json")]);
+const engine = new Engine(model), wrong = [];
+let ms = 0;
+for (const c of cases) {
+  const t = performance.now();
+  const top = engine.picks(c.side, c.slot, c.mine, c.foes, c.out);
+  const next = engine.next(c.side, c.slot, c.mine, c.foes, c.out);
+  ms += performance.now() - t;
+  const ban = engine.postban(1 - c.side, c.full[1], c.full[0])[0].slot;
+  // Rounding can swap two heroes with equal scores, so compare the scores and the chosen set.
+  if (top.some((p, i) => Math.abs(p.score - c.scores[i]) > 0.003)) wrong.push(["picks", c.top, top.map(p => p.code)]);
+  if (next.map(p => p.code).join() !== c.next.join()) wrong.push(["next", c.next, next.map(p => p.code)]);
+  if (ban !== c.ban) wrong.push(["ban", c.ban, ban]);
+}
+window.result = { cases: cases.length, wrong: wrong.length, msPerUpdate: +(ms / cases.length).toFixed(2), examples: wrong.slice(0, 3) };
+document.getElementById("out").textContent = JSON.stringify(window.result, null, 1);
+</script>
