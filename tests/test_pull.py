@@ -20,14 +20,16 @@ def raw(seq, mine_first=True, win=True):
     def half(codes, first, banned):
         deck = {"hero_list": [{"hero_code": c, "first_pick": int(first and i == 0), "ban": int(i == banned)} for i, c in enumerate(codes)],
                 "preban_list": ["x1", "x2"]}
-        team = [{"pick_order": i + 1, "hero_code": c, "artifact": "" if i == banned else "a1", "equip": [] if i == banned else ["set_speed"]}
+        team = [{"pick_order": i + 1, "hero_code": c, "artifact": "" if i == banned else "a1", "equip": [] if i == banned else ["set_speed"],
+                 "attack_damage": int(c[1:]) * 10, "receive_damage": 5.4, "recovery": 0, "kill_count": 1, "mvp": 0, "respawn": 0}
                 for i, c in enumerate(codes)]
         return deck, '"my_team":' + json.dumps(team)
     a, ta = half(["h1", "h2", "h3", "h4", "h5"], mine_first, 3)
     b, tb = half(["h6", "h7", "h8", "h9", "h10"], not mine_first, 4)
     return {"battle_seq": str(seq), "iswin": 1 if win else 2, "worldCode": "world_eu", "enemy_world_code": "world_jpn", "season_code": "s1",
             "battleCompletedate": "2026-12-24 03:00:00.0", "my_deck": a, "enemy_deck": b, "teamBettleInfo": ta, "teamBettleInfoenemy": tb,
-            "nickname": "SECRET"}
+            "energyGauge": '"energy_gauge":' + json.dumps([{"hero_code": f"h{i}", "energy": 100 if i == 1 else 50} for i in range(1, 11)]),
+            "turn": 9, "battle_time": 80, "nickname": "SECRET"}
 
 
 def flipped(m):
@@ -65,10 +67,10 @@ class PullTest(unittest.TestCase):
             p = mock.patch.object(pull, name, value); p.start(); self.addCleanup(p.stop)
         os.makedirs(pull.MATCH_DIR)
 
-    def run_pull(self, players):
+    def run_pull(self, players, refill=False):
         self.fake = Fake(players)
         with mock.patch.object(pull, "Api", lambda: self.fake):
-            return pull.pull(argparse.Namespace(players=100, servers=["world_eu"], raw=None), lambda text: None)
+            return pull.pull(argparse.Namespace(players=100, servers=["world_eu"], raw=None, refill=refill), lambda text: None)
 
     def test_same_match_from_both_players_is_one(self):
         m = raw(1)
@@ -91,6 +93,28 @@ class PullTest(unittest.TestCase):
         self.assertEqual(len(self.fake.asked), 4)
         stats = self.run_pull({1: [raw(31)] + old})
         self.assertEqual((stats["new"], len(self.fake.asked)), (1, 1))
+
+    def test_fight_results_follow_pick_order_on_both_sides(self):
+        for first in (True, False):
+            m, _ = pull.parse(raw(1, first))
+            mine, theirs = ("first", "second") if first else ("second", "first")
+            self.assertEqual([h[0] for h in m["fight"][mine]], [10, 20, 30, 40, 50])
+            self.assertEqual([h[0] for h in m["fight"][theirs]], [60, 70, 80, 90, 100])
+            self.assertEqual((m["fight"][mine][0][-1], m["fight"]["turns"], m["fight"]["seconds"]), (100, 9, 80))
+
+    def test_refill_adds_fights_once_and_no_new_matches(self):
+        old = [raw(i) for i in range(12, 0, -1)]
+        real = pull.parse
+
+        def without_fight(row):
+            match, view = real(row)
+            return {k: v for k, v in match.items() if k != "fight"}, view
+        with mock.patch.object(pull, "parse", without_fight):
+            self.run_pull({1: old})
+        self.assertEqual(self.run_pull({1: old, 2: [flipped(m) for m in old]}, refill=True)["refilled"], 12)
+        self.assertEqual(self.run_pull({1: old}, refill=True)["refilled"], 0)
+        fights = set()
+        self.assertEqual((len(pull.load_seen(fights)), len(fights)), (12, 12))
 
     def test_missing_field_stops_and_keeps_finished_players(self):
         broken = raw(2); del broken["season_code"]
