@@ -17,7 +17,7 @@ for (const c of cases) {
   const ban = engine.postban(1 - c.side, c.full[1], c.full[0])[0].slot;
   // Rounding can swap two heroes with equal scores, so compare the scores and the chosen set.
   if (top.some((p, i) => Math.abs(p.score - c.scores[i]) > 0.003)) wrong.push(["picks", c.top, top.map(p => p.code)]);
-  if (next.map(p => p.code).join() !== c.next.join()) wrong.push(["next", c.next, next.map(p => p.code)]);
+  if (next.some((p, i) => Math.abs(p.s - c.nextScores[i]) > 0.003)) wrong.push(["next", c.next, next.map(p => p.code), c.nextScores, next.map(p => p.s)]);
   if (ban !== c.ban) wrong.push(["ban", c.ban, ban]);
 }
 window.result = { cases: cases.length, wrong: wrong.length, msPerUpdate: +(ms / cases.length).toFixed(2), examples: wrong.slice(0, 3) };
