@@ -8,16 +8,19 @@ import os
 import shutil
 import sys
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 
 import numpy as np
 
 import backtest
-from engine import ROOT, Table, block, known, load_matches, train
+from engine import ROOT, Table, block, discount, known, load_matches, train
 
 OUT = os.path.join(ROOT, "site", "data")
 SIDES = ("first", "second")
 ENGINE_DAYS = 120  # older matches stay in the tier list but no longer shape the advice
+FOUNDRY = "world_steam"  # plays only against itself and lacks some heroes, so it gets its own engine
+USUAL = "c5089"  # Midnight Gala Lilias
 
 
 def read(name):
@@ -35,7 +38,7 @@ def pack(matrix, scale):
     return base64.b64encode(whole.astype("<i2").tobytes()).decode()
 
 
-def model_file(t, model):
+def model_file(t, model, keep=()):
     H, rows = t.H, np.arange(t.M)
     b1, b2, b3, b4 = model.beta
     g1, g2 = model.gamma
@@ -76,7 +79,7 @@ def model_file(t, model):
         return np.round(np.asarray(x, float), d).tolist()
 
     return {
-        "codes": t.heroes,
+        "codes": t.heroes, "keep": {**{c: float(k) for c, k in zip(t.heroes, t.keep) if k < 1}, **dict(keep)},
         "base": r(b1 * model.base), "risk": r(model.ban_rate), "banned": r(b4 * model.banned),
         "prior": r(model.prior), "presence": r(presence), "prebanRate": r(preban_rate), "strength": r(model.p),
         "played": played.tolist(), "wins": wins.tolist(), "picked": picked.tolist(),
@@ -86,7 +89,7 @@ def model_file(t, model):
     }
 
 
-def gear_file(matches, artifacts):
+def gear_file(matches, artifacts, least=0):
     """Best sets and artifact per hero: highest win rate, pulled toward the hero's own rate,
     among choices used in at least 10% of that hero's games."""
     sets = defaultdict(lambda: defaultdict(lambda: [0, 0])); arts = defaultdict(lambda: defaultdict(lambda: [0, 0]))
@@ -111,6 +114,8 @@ def gear_file(matches, artifacts):
 
     out = {}
     for code in total:
+        if total[code][0] < least:
+            continue
         a = best(arts[code], code)
         for x in a:
             x["use"] = artifacts.get(x["use"], x["use"])
@@ -154,8 +159,8 @@ def parity_file(t, model, count=200):
         rows = np.array([row]); step = int(rng.integers(0, 10))
         side, slot, own, other = known(step)
         mine, foes = t.picks[rows][:, side, own], t.picks[rows][:, 1 - side, other]
-        score = block(t, rows, model.candidates(side, slot, mine, foes), side, own, other)[0]
-        enemy = block(t, rows, model.next_pick(side, slot, mine, foes), side, own, other)[0]
+        score = discount(block(t, rows, model.candidates(side, slot, mine, foes), side, own, other), t.keep)[0]
+        enemy = np.where(t.keep > 0, block(t, rows, model.next_pick(side, slot, mine, foes), side, own, other)[0], -np.inf)
         ban = backtest.postban(model, t.picks[rows, side], t.picks[rows, 1 - side], 1 - side)[0]
         name = lambda ids: [t.heroes[i] for i in ids]
         top = np.argsort(-score, kind="stable")[:5]
@@ -165,6 +170,29 @@ def parity_file(t, model, count=200):
                       "next": name(likely), "nextScores": enemy[likely].round(4).tolist(),
                       "full": [name(t.picks[row, side]), name(t.picks[row, 1 - side])], "ban": int(ban)})
     return cases
+
+
+def on_foundry(match):
+    return FOUNDRY in (match["first"]["server"], match["second"]["server"])
+
+
+def foundry_keep(t, rows, limited):
+    """How much each hero counts as a pick on Foundry, judged from the given matches: in full after
+    30 games there and in proportion below that. Limited heroes are also measured against Midnight
+    Gala Lilias, the one most players took from the selector: picked half as often, counts half."""
+    on = np.arange(5)[None, None] != t.ban[rows][:, :, None]
+    games = np.bincount(t.picks[rows][on], minlength=t.H)
+    picked = np.bincount(t.picks[rows].ravel(), minlength=t.H)
+    usual = max([picked[i] for i, c in enumerate(t.heroes) if c == USUAL], default=0)
+    keep = np.clip(games / 30, 0.01, 1)
+    for i, code in enumerate(t.heroes):
+        if code in limited["normal"]:
+            keep[i] = 1
+        elif code in limited["absent"] and not picked[i]:
+            keep[i] = 0
+        elif code in limited["absent"] or code in limited["selector"]:
+            keep[i] = np.clip(keep[i] * picked[i] / max(usual, 1), 0.01, 1)
+    return keep.round(3)
 
 
 def main():
@@ -179,20 +207,43 @@ def main():
         sys.exit(f"STOPPED: only {len(matches)} matches, not enough to build from")
     newest = datetime.fromisoformat(matches[-1]["date"][:19])
     recent = [m for m in matches if (newest - datetime.fromisoformat(m["date"][:19])).days <= ENGINE_DAYS]
-    t = Table(recent)
-    report, cfg = backtest.run(t)
-    model = train(t, np.arange(t.M), cfg)  # the live site learns from every recent match
+    here, rest = [m for m in recent if on_foundry(m)], [m for m in recent if not on_foundry(m)]
+    if len(here) < 1000 and "--small" not in sys.argv:
+        sys.exit(f"STOPPED: only {len(here)} Foundry matches, not enough to build from")
 
-    heroes = read("heroes.json")
+    # Foundry: tested on its own newest matches, helped by the other servers only if that proved useful.
+    both = Table(recent)
+    local = np.array([on_foundry(m) for m in recent])
+    limited = read("limited.json")
+    t = Table(rest)
+    with ProcessPoolExecutor(1) as pool:  # both servers' engines are tested at the same time
+        main_job = pool.submit(backtest.run, t)
+        f_report, f_cfg = backtest.run(both, local, lambda rows: foundry_keep(both, rows, limited))
+        report, cfg = main_job.result()
+    model = train(t, np.arange(t.M), cfg)  # the live site learns from every recent match
+    table, others = backtest.helped(both, local, f_cfg["borrow"])
+    f_model = train(table, np.flatnonzero(local), f_cfg, others)
+    foundry = both.part(np.flatnonzero(local))
+    foundry.keep = foundry_keep(both, np.flatnonzero(local), limited)
+    missing = {c: 0 for c in limited["absent"] if c not in both.heroes}  # not used anywhere lately
+
+    heroes, artifacts = read("heroes.json"), read("artifacts.json")
     names = {h["code"] for h in heroes}
-    unnamed = [c for c in t.heroes if c not in names]
+    unnamed = [c for c in both.heroes if c not in names]
+    gear = gear_file(rest, artifacts)
+
+    def about(part, test):
+        return {"matches": len(part), "oldest": part[0]["date"], "newest": part[-1]["date"], "test": test}
+
     files = {
         "heroes.json": heroes,
         "model.json": model_file(t, model),
-        "gear.json": gear_file(recent, read("artifacts.json")),
+        "gear.json": gear,
+        "foundry-model.json": model_file(foundry, f_model, missing),
+        "foundry-gear.json": {**gear, **gear_file(here, artifacts, least=30)},
         "tiers.json": tier_file(matches, read("seasons.json")),
         "meta.json": {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "matches": len(matches),
-                      "oldest": matches[0]["date"], "newest": matches[-1]["date"], "unnamed": unnamed, "test": report},
+                      "unnamed": unnamed, "main": about(rest, report), "foundry": about(here, f_report)},
     }
     tmp = OUT + ".new"
     shutil.rmtree(tmp, ignore_errors=True)
@@ -204,8 +255,8 @@ def main():
     os.replace(tmp, OUT)
     os.makedirs(os.path.join(ROOT, "tests"), exist_ok=True)
     with open(os.path.join(ROOT, "tests", "parity.json"), "w", encoding="utf8") as f:
-        json.dump(parity_file(t, model), f, separators=(",", ":"))
-    print(f"OK {len(matches)} matches, {t.H} heroes used, unnamed: {unnamed}")
+        json.dump({"model": parity_file(t, model), "foundry-model": parity_file(foundry, f_model)}, f, separators=(",", ":"))
+    print(f"OK {len(matches)} matches, {len(here)} on Foundry, {both.H} heroes used, unnamed: {unnamed}")
 
 
 if __name__ == "__main__":

@@ -6,11 +6,13 @@ settings on the second, so the test matches influence nothing.
 Compared with the simple rule "just pick the highest win rate hero" (heroes with
 at least 30 games, so that one lucky game does not win).
 """
+import copy
 import json
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from engine import PROTECTED, STAGE, Model, Table, block, hit_rate, known, load_matches, train, tune
+from engine import PROTECTED, STAGE, Model, Table, block, discount, hit_rate, known, load_matches, train, tune
 
 
 def simple_rates(t, rows):
@@ -30,7 +32,7 @@ def agreement(t, rows, scorer):
     decisions = 0
     for step in range(10):
         side, slot, own, other = known(step)
-        score = block(t, rows, scorer(side, slot, own, other), side, own, other)
+        score = discount(block(t, rows, scorer(side, slot, own, other), side, own, other), t.keep)
         took = t.picks[rows, side, slot]
         won = t.won[rows] if side == 0 else 1 - t.won[rows]
         order = np.argsort(-score, 1, kind="stable")[:, :5]
@@ -42,13 +44,43 @@ def agreement(t, rows, scorer):
                         "margin": (1.96 * np.sqrt(0.25 / n) if n else None)} for k, (n, v) in out.items()}
 
 
-def run(t):
-    rows = np.arange(t.M)
-    cut = int(t.M * 0.8)
+BORROW = (0, 0.1, 0.3, 1)  # how much one match from another server may count
+
+
+def helped(t, local, borrow, until=None):
+    """The table with matches from other servers scaled down, and which rows those are.
+    With `until`, none of them is newer than that match."""
+    t = copy.copy(t)
+    if not borrow:
+        return t, np.zeros(0, int)
+    t.scale = np.where(local, 1, borrow)
+    return t, np.flatnonzero(~local if until is None else ~local & (t.day < t.day[until]))
+
+
+def run(t, local=None, keep=None):
+    """local marks the matches of the server being tested; the others can only help to train.
+    keep(rows) says how much each hero counts as a pick, judged from those matches."""
+    rows = np.arange(t.M) if local is None else np.flatnonzero(local)
+    cut = int(len(rows) * 0.8)
     older, test = rows[:cut], rows[cut:]
     inner = int(cut * 0.8)
-    cfg = tune(t, older[:inner], older[inner:])
-    model = train(t, older, cfg)
+    if keep:
+        t = copy.copy(t)
+        t.keep = keep(older)
+
+    if local is None:
+        trials = [(*tune(t, older[:inner], older[inner:]), 0)]
+    else:
+        with ProcessPoolExecutor(len(BORROW)) as pool:
+            jobs = []
+            for borrow in BORROW:
+                table, others = helped(t, local, borrow, older[inner])
+                jobs.append((pool.submit(tune, table, older[:inner], older[inner:], others), borrow))
+            trials = [(*job.result(), borrow) for job, borrow in jobs]
+    _, cfg, borrow = min(trials, key=lambda x: x[0])
+    cfg = dict(cfg, borrow=borrow)
+    table, others = helped(t, local, borrow, test[0])
+    model = train(table, older, cfg, others)
 
     rates, _ = simple_rates(t, older)
     flat = np.where(np.isnan(rates), -np.inf, rates)
@@ -83,13 +115,13 @@ def run(t):
         ignored[0] += int((~same).sum()); ignored[1] += float(won[~same].sum())
 
     return {
-        "matches": t.M, "train": len(older), "test": len(test),
+        "matches": len(rows), "train": len(older), "test": len(test),
         "engine": {**agreement(t, test, engine), "winner_accuracy": accuracy(draft)},
         "simple": {**agreement(t, test, simple), "winner_accuracy": accuracy(plain)},
         "enemy_top3": {"engine": hit_rate(model, test), "popular": hit_rate(popular, test)},
         "postban": {"followed": followed[1] / max(followed[0], 1), "ignored": ignored[1] / max(ignored[0], 1),
                     "share": followed[0] / (2 * len(test))},
-        "settings": cfg,
+        "settings": cfg, "borrow_loss": {str(b): round(loss, 5) for loss, _, b in trials},
     }, cfg
 
 

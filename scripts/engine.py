@@ -9,6 +9,7 @@ A pick's score is a sum of log-odds:
   then mixed with what happens when the hero gets post-banned (ban risk).
 Recent matches weigh more, and small samples are pulled toward 50%.
 """
+import copy
 import glob
 import gzip
 import json
@@ -66,6 +67,16 @@ class Table:
             for s in sides:
                 for c in m[s]["prebans"]:
                     self.prebanned[i, index[c]] = True
+        self.scale = np.ones(self.M)  # how much each match counts
+        self.keep = np.ones(self.H)   # how much each hero counts as a pick, see discount()
+
+    def part(self, rows):
+        """The same table with only some of its matches."""
+        t = copy.copy(self)
+        for k in ("picks", "ban", "won", "day", "edge", "prebanned", "scale"):
+            setattr(t, k, getattr(self, k)[rows])
+        t.M = len(rows)
+        return t
 
 
 DEFAULTS = {"half_life": 30, "k_hero": 50, "k_split": 50, "k_pair": 80, "k_ban": 20}
@@ -77,7 +88,7 @@ class Model:
         self.t, self.cfg = t, cfg
         H = t.H
         picks, ban, won = t.picks[rows], t.ban[rows], t.won[rows]
-        w = 0.5 ** ((t.day[rows].max() - t.day[rows]) / cfg["half_life"])
+        w = t.scale[rows] * 0.5 ** ((t.day[rows].max() - t.day[rows]) / cfg["half_life"])
         # Expected result from player strength alone; heroes only get credit beyond it.
         edge = t.edge[rows]
         expected = np.full(len(rows), 0.5)
@@ -202,7 +213,7 @@ class Joint:
         A, B = t.picks[rows, 0], t.picks[rows, 1]
         a_on, b_on = ((np.arange(5)[None] != t.ban[rows, s][:, None]).astype(float) for s in (0, 1))
         y, edge = t.won[rows], t.edge[rows]
-        w = 0.5 ** ((t.day[rows].max() - t.day[rows]) / cfg["half_life"])
+        w = t.scale[rows] * 0.5 ** ((t.day[rows].max() - t.day[rows]) / cfg["half_life"])
         pull = {**self.PULL, "syn": cfg["pull_syn"], "mat": cfg["pull_mat"]}
         stage = STAGE[None].repeat(n, 0) * H
         both, played = np.concatenate([A, B], 1), np.concatenate([a_on, -b_on], 1)
@@ -259,10 +270,30 @@ def blend(count, beta, joint, share=0.5):
     return count
 
 
-def train(t, rows, cfg):
-    model = blend(Model(t, rows, cfg), np.array(cfg["beta"]), Joint(t, rows, cfg))
+def count(t, rows, cfg, others):
+    """Win rates may lean on other servers; who picks and bans what comes from this server alone."""
+    if not len(others):
+        return Model(t, rows, cfg)
+    model, here = Model(t, np.concatenate([others, rows]), cfg), Model(t, rows, cfg)
+    for k in ("prior", "pick_n", "with_lift", "vs_lift", "ban_rate"):
+        setattr(model, k, getattr(here, k))
+    return model
+
+
+def train(t, rows, cfg, others=()):
+    model = blend(count(t, rows, cfg, others), np.array(cfg["beta"]), Joint(t, np.concatenate([others, rows]).astype(int), cfg))
     model.gamma = np.array(cfg["gamma"])
     return model
+
+
+def discount(score, keep):
+    """Heroes with keep below 1 (rarely owned or rarely played here) hold on to only that share of
+    their lead over the fifth best other hero. keep 0 means nobody on this server has the hero."""
+    if (keep >= 1).all():
+        return score
+    fifth = -np.partition(-np.where(keep >= 1, score, -np.inf), 4, 1)[:, 4:5]
+    lead = np.where(score > fifth, fifth + keep * (np.maximum(score, fifth) - fifth), score)
+    return np.where(keep <= 0, -np.inf, np.where(keep < 1, lead, score))
 
 
 def known(step):
@@ -313,15 +344,15 @@ def block(t, rows, score, side, own, other):
     return score
 
 
-def tune(t, fit_rows, check_rows):
-    """Choose memory length, shrinkage and factor weights on check_rows."""
+def tune(t, fit_rows, check_rows, others=()):
+    """Choose memory length, shrinkage and factor weights on check_rows. Returns (loss, settings)."""
     best = None
     y = t.won[check_rows]
     for half_life in (7, 21, 60):
         for k_hero in (30, 100):
             for k_pair in (30, 100, 300):
                 cfg = dict(DEFAULTS, half_life=half_life, k_hero=k_hero, k_pair=k_pair)
-                model = Model(t, fit_rows, cfg)
+                model = count(t, fit_rows, cfg, others)
                 X = np.column_stack([model.features(check_rows), t.edge[check_rows], np.ones(len(check_rows))])
                 beta = logistic(X, y, np.array([1.0, 1, 1, 1, 0, 0]))
                 loss = logloss(sigmoid(X @ beta), y)
@@ -331,7 +362,7 @@ def tune(t, fit_rows, check_rows):
     joint_best = None
     for pull_syn, pull_mat in ((60, 20), (60, 60), (150, 60)):
         trial = dict(cfg, pull_syn=pull_syn, pull_mat=pull_mat)
-        joint = Joint(t, fit_rows, trial, steps=80)
+        joint = Joint(t, np.concatenate([others, fit_rows]).astype(int), trial, steps=80)
         joint.t, joint.beta = t, np.ones(4)
         X = np.column_stack([Model.features(joint, check_rows).sum(1), t.edge[check_rows], np.ones(len(check_rows))])
         joint_loss = logloss(sigmoid(X @ logistic(X, y, np.array([1.0, 0, 0]))), y)
@@ -345,4 +376,4 @@ def tune(t, fit_rows, check_rows):
             rate = hit_rate(model, check_rows[-3000:])
             if gamma_best is None or rate > gamma_best[0]:
                 gamma_best = (rate, g1, g2)
-    return dict(cfg, beta=np.maximum(beta[:4], 0).round(4).tolist(), gamma=[float(g) for g in gamma_best[1:]])
+    return loss + joint_best[0], dict(cfg, beta=np.maximum(beta[:4], 0).round(4).tolist(), gamma=[float(g) for g in gamma_best[1:]])
