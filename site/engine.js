@@ -48,9 +48,9 @@ export class Engine {
       for (const x of b) fight -= this.matchup[x * H + h];
       rows.push({ code, h, risk, score: (1 - risk) * fight + risk * m.banned[h] });
     }
-    // Heroes with keep below 1 hold on to only part of their lead over the fifth best other hero.
-    const fifth = rows.filter(r => this.keep[r.h] >= 1).map(r => r.score).sort((x, y) => y - x)[4];
-    for (const r of rows) if (this.keep[r.h] < 1 && r.score > fifth) r.score = fifth + this.keep[r.h] * (r.score - fifth);
+    // Heroes with keep below 1 hold on to only part of their lead over the middle one of the others.
+    const usual = rows.filter(r => this.keep[r.h] >= 1).map(r => r.score).sort((x, y) => y - x), middle = usual[usual.length >> 1];
+    for (const r of rows) if (this.keep[r.h] < 1 && r.score > middle) r.score = middle + this.keep[r.h] * (r.score - middle);
     rows.sort((x, y) => y.score - x.score || x.h - y.h);
     return rows.slice(0, count).map(r => ({ ...r, ...this.games(r.h), reason: this.reason(r.h, side, slot, a, b) }));
   }
