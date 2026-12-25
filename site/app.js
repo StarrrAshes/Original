@@ -23,7 +23,7 @@ const el = (tag, props = {}, ...kids) => {
   node.append(...kids.filter(k => k !== null && k !== undefined));
   return node;
 };
-const pct = x => Math.round(100 * x) + "%";
+const pct = x => x > 0 && x < 0.005 ? "<1%" : Math.round(100 * x) + "%";
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("e7." + k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem("e7." + k, JSON.stringify(v)); } catch { /* private mode: lasts until the tab closes */ } },
