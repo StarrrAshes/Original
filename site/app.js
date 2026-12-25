@@ -10,6 +10,15 @@ const SETS = {
 };
 const FOUNDRY = "world_steam";
 const SERVERS = { [FOUNDRY]: "Foundry", world_global: "Global", world_kor: "Korea", world_asia: "Asia", world_jpn: "Japan", world_eu: "Europe" };
+// Kit tags, the most telling first. Data is in kits.json.
+const KIT = {
+  stops_counter: "Stops counterattacks", stops_revive: "Blocks revives", extinction: "Its kills can't be revived", stops_push: "Stops turn boosts", blocks_buffs: "Blocks buffs",
+  counters: "Counterattacks", revives: "Revives", nullifier: "Blocks a hit for allies", immunity: "Gives immunity", cleanses_team: "Cleanses allies", heals_team: "Heals allies",
+  barrier_team: "Team barrier", shields_team: "Takes hits for allies", pushes_team: "Boosts allies' turns", strips: "Strips buffs", slows: "Pushes enemy turns back",
+  controls: "Disables enemies", def_break: "Breaks defense", stealth: "Stealth", hits_all: "Hits all enemies",
+};
+// [what stops it, what is stopped, how to say it]
+const CLASHES = [["stops_counter", "counters", "counterattacks"], ["stops_revive", "revives", "revives"]];
 const PREBANS = [["me", 0], ["me", 1], ["foe", 0], ["foe", 1]];
 
 const $ = id => document.getElementById(id);
@@ -30,7 +39,7 @@ const store = {
   set(k, v) { try { localStorage.setItem("e7." + k, JSON.stringify(v)); } catch { /* private mode: lasts until the tab closes */ } },
 };
 
-let heroes, byCode, engine, gear, tiers, meta;
+let heroes, byCode, engine, gear, tiers, meta, kits;
 let server = store.get("server", FOUNDRY);
 if (!SERVERS[server]) server = FOUNDRY;
 // Each server is its own account, so each has its own list of heroes I don't have.
@@ -124,11 +133,33 @@ function gearLine(code) {
   return row;
 }
 
+const can = (code, tag) => !!kits.heroes[code]?.includes(tag);
+const kitText = code => Object.keys(KIT).filter(t => can(code, t)).slice(0, 4).map(t => KIT[t] + (t.startsWith("stops_") && kits.both.includes(code) ? " (both teams)" : "")).join(" · ");
+const list = codes => codes.map(nameOf).join(" and ");
+
+// Kits that switch each other off, seen from one hero. Some (Mort) also switch off their own team.
+function clashes(code, mine, foes) {
+  const notes = [], both = c => kits.both.includes(c);
+  for (const [stop, need, word] of CLASHES) {
+    const needs = team => team.filter(c => c !== code && can(c, need) && !can(c, stop)), stops = team => team.filter(c => c !== code && can(c, stop));
+    if (can(code, stop)) {
+      if (needs(foes).length) notes.push([false, `Stops ${word} from ${list(needs(foes))}.`]);
+      if (both(code) && needs(mine).length) notes.push([true, `Also stops ${word} from your ${list(needs(mine))}.`]);
+    } else if (can(code, need)) {
+      if (stops(foes).length) notes.push([true, `Enemy ${list(stops(foes))} stops its ${word}.`]);
+      if (stops(mine).some(both)) notes.push([true, `Your ${list(stops(mine).filter(both))} stops its ${word}.`]);
+    }
+  }
+  return notes;
+}
+const noteLines = notes => notes.map(([bad, text]) => el("p", { class: bad ? "clash bad" : "clash" }, text));
+
 function pickCard(p, takable) {
   const why = p.reason.replace(/\{(\w+)\}/g, (_, c) => nameOf(c));
   return el("div", { class: "pick" },
     el("button", { class: "face", "aria-label": nameOf(p.code), title: nameOf(p.code), onclick: () => place(p.code) }, face(p.code)),
-    el("div", {}, el("p", { class: "name" }, nameOf(p.code), lowBadge(p.n)), el("p", { class: "why" }, why)),
+    el("div", {}, el("p", { class: "name" }, nameOf(p.code), lowBadge(p.n)), el("p", { class: "why" }, why), ...noteLines(clashes(p.code, team("me"), team("foe"))),
+      kitText(p.code) ? el("p", { class: "kit" }, kitText(p.code)) : null),
     el("div", { class: "rate" }, el("b", {}, p.n ? pct(p.w / p.n) : "–"), el("span", {}, `${p.n.toLocaleString()} games`)),
     el("div", { class: "foot" }, gearLine(p.code), el("div", { class: "acts" },
       takable ? el("button", { class: "take", onclick: () => place(p.code) }, "Pick") : null,
@@ -165,6 +196,16 @@ function gamePlan(guess) {
     even: [p.target ? `Take down ${nameOf(p.target)}` : "No clear plan", "Short or long makes no clear difference here."] }[p.goal];
   box.append(el("p", { class: "note" }, "Greyed out means banned. Tap the hero that really got banned."), row("me"), row("foe"),
     el("div", { class: "goal" }, el("p", { class: "label" }, "Goal"), el("p", { class: "name" }, goal[0]), el("p", { class: "why" }, goal[1])));
+  const mine = left("me"), foes = left("foe"), clash = [];
+  for (const [stop, need, word] of CLASHES) {
+    const from = (who, codes) => codes.length ? `${word} from ${who}${list(codes)}` : null, needs = codes => codes.filter(c => can(c, need) && !can(c, stop));
+    for (const c of foes) if (can(c, stop) && needs(mine).length) clash.push([true, `Enemy ${nameOf(c)} stops ${from("your ", needs(mine))}.`]);
+    for (const c of mine) if (can(c, stop)) {
+      if (needs(foes).length) clash.push([false, `Your ${nameOf(c)} stops ${from("", needs(foes))}.`]);
+      if (kits.both.includes(c) && needs(mine).length) clash.push([true, `Your ${nameOf(c)} also stops ${from("your own ", needs(mine))}.`]);
+    }
+  }
+  box.append(...noteLines(clash));
   if (p.target) {
     const h = H[p.target];
     box.append(tipCard("Attack first", p.target, p.sure ? `Teams that focused ${nameOf(p.target)} won ${of(h.hit)}, the others ${of(h.rest)} (${fights(h)}).`
@@ -232,7 +273,7 @@ function buildGrid() {
   const games = c => { const i = engine.index.get(c); return i === undefined ? 0 : engine.m.picked[0][i] + engine.m.picked[1][i]; };
   const sorted = [...heroes].sort((a, b) => games(b.code) - games(a.code) || a.name.localeCompare(b.name));
   gridButtons = sorted.map(h => {
-    const b = el("button", { class: "hero", style: color(h.code), title: h.name, onclick: () => place(h.code) }, face(h.code), el("span", { class: "label" }, h.name));
+    const b = el("button", { class: "hero", style: color(h.code), title: [h.name, kitText(h.code)].filter(Boolean).join(": "), onclick: () => place(h.code) }, face(h.code), el("span", { class: "label" }, h.name));
     return { h, b, key: plain(h.name) };
   });
   $("grid").replaceChildren(...gridButtons.map(x => x.b));
@@ -333,6 +374,7 @@ function about() {
       : `Built from ${here.matches.toLocaleString()} matches of the top 100 players on Global, Korea, Asia, Japan and Europe, ${here.oldest.slice(0, 10)} to ${here.newest.slice(0, 10)}. These servers play each other, so they share the same advice.`),
     t.engine.top5.win_rate !== null && t.simple.top5.win_rate !== null ? el("p", {}, `Tested on the newest ${t.test.toLocaleString()} matches. ${line("This engine", t.engine)} ${line("Highest win rate only", t.simple)}`) : null,
     here.plan ? el("p", {}, `Attack target tested on the newest ${here.plan.test.toLocaleString()} fights: teams that focused it won ${pct(here.plan.focused.win_rate)}, the others ${pct(here.plan.not.win_rate)}.`) : null,
+    el("p", {}, "Kit notes cover the heroes picked on Foundry. They explain picks and warn you, but don't change the order: in tests they made it no better, because match results already show what kits do."),
     el("p", {}, "It only recommends picks and never touches the game. Not affiliated with Smilegate. Images belong to Smilegate and load from the official site."));
 }
 
@@ -371,7 +413,7 @@ async function changeServer(id) {
 }
 
 async function start() {
-  try { [heroes, tiers, meta, [engine, gear]] = await Promise.all([...["heroes", "tiers", "meta"].map(load), advisor(server)]); }
+  try { [heroes, tiers, meta, kits, [engine, gear]] = await Promise.all([...["heroes", "tiers", "meta", "kits"].map(load), advisor(server)]); }
   catch (e) {
     console.error(e);
     document.querySelectorAll(".page").forEach(p => p.hidden = true);
