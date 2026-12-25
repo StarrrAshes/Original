@@ -1,0 +1,23 @@
+{
+ "about": "Limited heroes as listed on epic7tools.dev/heroes on 2026-12-25. Used only for the Foundry server. Heroes under absent are hidden there until one is picked in a Foundry match.",
+ "normal": {
+  "c5089": "Midnight Gala Lilias: the usual choice from the limited hero selector",
+  "c1066": "Luna: free for every Foundry player at rank 70"
+ },
+ "selector": {
+  "c1076": "Diene", "c1083": "Zeno", "c5071": "Seaside Bellona", "c1081": "Cerise", "c5016": "Holiday Yufine",
+  "c1109": "Landy", "c5050": "Fairytale Tenebria", "c5024": "Summertime Iseria", "c5009": "Summer Break Charlotte",
+  "c5149": "Lethe", "c5082": "Ocean Breeze Luluca", "c1154": "Byblis", "c5046": "Blooming Lidica", "c1159": "Laia",
+  "c5111": "Festive Eda", "c1163": "Frida", "c5110": "Afternoon Soak Flan", "c1162": "Young Senya", "c1171": "Tori",
+  "c1168": "Rinak", "c5128": "Argent Waves Hwayoung", "c5175": "Aram", "c5072": "Swift Flagbearer Sigret", "c1178": "Hecate"
+ },
+ "absent": {
+  "c5154": "Perfumer Byblis", "c5147": "Eye of the Abyss Fumyr", "c5190": "Aube",
+  "c1191": "Mei Lin", "c1192": "Haru", "c1193": "Renoa",
+  "c1093": "Baiken", "c1092": "Sol", "c1094": "Dizzy", "c1105": "Elphelt", "c1130": "Jack-O'", "c1107": "Kizuna AI",
+  "c1116": "Emilia", "c1115": "Ram", "c1114": "Rem", "c1121": "Rimuru", "c1123": "Shuna", "c1122": "Milim", "c1146": "Benimaru",
+  "c1134": "Edward Elric", "c1136": "Riza Hawkeye", "c1135": "Roy Mustang",
+  "c1139": "ae-WINTER", "c1140": "ae-NINGNING", "c1138": "ae-GISELLE", "c1137": "ae-KARINA",
+  "c1155": "Ainz Ooal Gown", "c1156": "Albedo", "c1157": "Shalltear", "c1172": "Frieren", "c1174": "Stark", "c1173": "Fern"
+ }
+}

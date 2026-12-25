@@ -6,9 +6,11 @@
 <script type="module">
 import { Engine } from "../site/engine.js";
 const get = async f => (await fetch(f, { cache: "no-store" })).json();
-const [model, cases] = await Promise.all([get("../site/data/model.json"), get("parity.json")]);
-const engine = new Engine(model), wrong = [];
-let ms = 0;
+const all = await get("parity.json"), wrong = [];
+let ms = 0, count = 0;
+for (const [name, cases] of Object.entries(all)) {
+const engine = new Engine(await get(`../site/data/${name}.json`));
+count += cases.length;
 for (const c of cases) {
   const t = performance.now();
   const top = engine.picks(c.side, c.slot, c.mine, c.foes, c.out);
@@ -20,6 +22,7 @@ for (const c of cases) {
   if (next.some((p, i) => Math.abs(p.s - c.nextScores[i]) > 0.003)) wrong.push(["next", c.next, next.map(p => p.code), c.nextScores, next.map(p => p.s)]);
   if (ban !== c.ban) wrong.push(["ban", c.ban, ban]);
 }
-window.result = { cases: cases.length, wrong: wrong.length, msPerUpdate: +(ms / cases.length).toFixed(2), examples: wrong.slice(0, 3) };
+}
+window.result = { cases: count, wrong: wrong.length, msPerUpdate: +(ms / count).toFixed(2), examples: wrong.slice(0, 3) };
 document.getElementById("out").textContent = JSON.stringify(window.result, null, 1);
 </script>

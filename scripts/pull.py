@@ -26,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATCH_DIR = os.path.join(ROOT, "data", "matches")
 API = "https://e7api.onstove.com/gameApi/"
-SERVERS = ["world_global", "world_kor", "world_asia", "world_jpn", "world_eu"]
+SERVERS = ["world_global", "world_kor", "world_asia", "world_jpn", "world_eu", "world_steam"]  # world_steam is Foundry
 MAX_MATCHES = 100
 MIN_GAP = 1.0  # seconds between requests
 
