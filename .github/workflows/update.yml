@@ -1,0 +1,58 @@
+name: Update site
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # every day, 05:17 UTC
+  workflow_dispatch: # the "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      # Any step that fails ends the run here. Nothing is saved or published then,
+      # so the site keeps showing the last good version and its "Last updated" date.
+      - name: Get new matches
+        if: github.event_name != 'push'
+        run: |
+          python scripts/heroes.py
+          python scripts/pull.py
+      - name: Rebuild and retest
+        if: github.event_name != 'push'
+        run: |
+          pip install "numpy>=1.26,<3"
+          python scripts/build.py
+      - name: Save the new data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site/data tests/parity.json
+          git diff --cached --quiet || git commit -m "Daily update"
+          git push
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
