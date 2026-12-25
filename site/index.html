@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Epic Seven RTA draft helper built from recent top-100 matches.">
+<title>RTA draft helper</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23161a20'/><path d='M3 5h4v6H3z' fill='%2357b8c9'/><path d='M9 5h4v6H9z' fill='%23e0705c'/></svg>">
+<link rel="preconnect" href="https://static-pubcomm.onstove.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>RTA draft</h1>
+  <nav aria-label="Pages">
+    <button data-tab="draft" aria-current="page">Draft</button>
+    <button data-tab="tiers">Tier list</button>
+    <button data-tab="roster">My heroes</button>
+  </nav>
+  <p id="updated" class="updated"></p>
+</header>
+
+<main id="draft" class="page">
+  <section class="board" aria-label="Draft board">
+    <div class="controls">
+      <div class="switch" role="group" aria-label="Who picks first">
+        <button data-first="0">I pick first</button>
+        <button data-first="1">Enemy picks first</button>
+      </div>
+      <button id="undo">Undo</button>
+      <button id="reset">New draft</button>
+    </div>
+    <div class="teams">
+      <div class="team mine"><h2>Me</h2><div class="bans" id="bans-0"></div><div class="slots" id="slots-0"></div></div>
+      <div class="team foe"><h2>Enemy</h2><div class="bans" id="bans-1"></div><div class="slots" id="slots-1"></div></div>
+    </div>
+    <p id="turn" class="turn" aria-live="polite"></p>
+  </section>
+
+  <section class="advice" id="advice" aria-label="Recommendations"></section>
+
+  <section class="pool" aria-label="All heroes">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search heroes" aria-label="Search heroes" autocomplete="off" spellcheck="false">
+      <div class="chips" id="elements" role="group" aria-label="Element"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<main id="tiers" class="page" hidden>
+  <div class="filters">
+    <label>Server <select id="f-server"></select></label>
+    <label>Season <select id="f-season"></select></label>
+    <label>Side <select id="f-side"><option value="">Both</option><option value="first">First pick</option><option value="second">Second pick</option></select></label>
+    <label class="check"><input type="checkbox" id="f-low"> Show low data</label>
+  </div>
+  <p id="tier-note" class="note"></p>
+  <div id="tier-list"></div>
+</main>
+
+<main id="roster" class="page" hidden>
+  <section class="card">
+    <h2>Import from Fribbels</h2>
+    <p>Choose your <code>gear.txt</code>. It is read in this browser and never uploaded.</p>
+    <label class="file">Choose gear.txt<input type="file" id="gearfile" accept=".txt,.json,application/json,text/plain"></label>
+    <p id="import-note" class="note" aria-live="polite"></p>
+  </section>
+  <section class="card">
+    <h2 id="roster-title">Heroes I have</h2>
+    <p class="note">Click a hero to switch it on or off. Only heroes you have are recommended.</p>
+    <div class="controls"><button id="all-on">I have everything</button><input id="roster-search" type="search" placeholder="Search" aria-label="Search my heroes" autocomplete="off"></div>
+    <div class="grid" id="roster-grid"></div>
+  </section>
+</main>
+
+<footer id="about"></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
