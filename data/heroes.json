@@ -1,0 +1,2760 @@
+[
+{
+"code": "c1144",
+"name": "Abigail",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c2016",
+"name": "Abyssal Yufine",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "dark"
+},
+{
+"code": "c1017",
+"name": "Achates",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c3143",
+"name": "Adin",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c3043",
+"name": "Adlay",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c5001",
+"name": "Adventurer Ras",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c5110",
+"name": "Afternoon Soak Flan",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c3105",
+"name": "Ainos",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "dark"
+},
+{
+"code": "c4105",
+"name": "Ainos 2.0",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "dark"
+},
+{
+"code": "c3093",
+"name": "Ains",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c1155",
+"name": "Ainz Ooal Gown",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c1018",
+"name": "Aither",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c1179",
+"name": "Aki",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1156",
+"name": "Albedo",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c1100",
+"name": "Alencia",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c3012",
+"name": "Alexa",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c4065",
+"name": "All-Rounder Wanda",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c2042",
+"name": "Ambitious Tywin",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c1143",
+"name": "Amid",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c3158",
+"name": "Amiki",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c6062",
+"name": "Angel of Light Angelica",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c4042",
+"name": "Angelic Montmorancy",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c1062",
+"name": "Angelica",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c2019",
+"name": "Apocalypse Ravi",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c5175",
+"name": "Aram",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c1048",
+"name": "Aramintha",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c2007",
+"name": "Arbiter Vildred",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c5004",
+"name": "Archdemon's Shadow",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c2099",
+"name": "Architect Laika",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c5128",
+"name": "Argent Waves Hwayoung",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c1129",
+"name": "Aria",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c1008",
+"name": "Armin",
+"grade": "4",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c3004",
+"name": "Arowell",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c1124",
+"name": "Arunka",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c2013",
+"name": "Assassin Cartuja",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c2014",
+"name": "Assassin Cidd",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c2033",
+"name": "Assassin Coli",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c2091",
+"name": "Astromancer Elena",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "light"
+},
+{
+"code": "c5069",
+"name": "Aubade Ludwig",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c5190",
+"name": "Aube",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c2031",
+"name": "Auxiliary Lots",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c3031",
+"name": "Azalea",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1015",
+"name": "Baal & Sezan",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c6008",
+"name": "Bad Cat Armin",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c1093",
+"name": "Baiken",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1053",
+"name": "Basar",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c3006",
+"name": "Bask",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c3095",
+"name": "Batisse",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c1141",
+"name": "Beehoo",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c1117",
+"name": "Belian",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c1071",
+"name": "Bellona",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c2043",
+"name": "Benevolent Romann",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c1146",
+"name": "Benimaru",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c3162",
+"name": "Bernard",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c1160",
+"name": "Birgitta",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c2021",
+"name": "Blaze Dingo",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c2011",
+"name": "Blood Blade Karin",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c2039",
+"name": "Blood Moon Haste",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "dark"
+},
+{
+"code": "c5046",
+"name": "Blooming Lidica",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1097",
+"name": "Bomb Model Kanna",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c2124",
+"name": "Boss Arunka",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c2024",
+"name": "Briar Witch Iseria",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c1145",
+"name": "Brieg",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c2187",
+"name": "Bunny Girl Great Detective Moro",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "light"
+},
+{
+"code": "c7016",
+"name": "Bunny Girl Mafia Yufine",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c5002",
+"name": "Bunny Girl Maid Cecilia",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c3001",
+"name": "Butcher Corps Inquisitor",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c1154",
+"name": "Byblis",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c2128",
+"name": "Bystander Hwayoung",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c3124",
+"name": "Camilla",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c4034",
+"name": "Captain Rikoris",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c3071",
+"name": "Carmainerose",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c3051",
+"name": "Carrot",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c1013",
+"name": "Cartuja",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c1002",
+"name": "Cecilia",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c3064",
+"name": "Celeste",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "light"
+},
+{
+"code": "c2005",
+"name": "Celestial Mercedes",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c1103",
+"name": "Celine",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1081",
+"name": "Cerise",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c1079",
+"name": "Cermia",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c2037",
+"name": "Challenger Dominiel",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c2010",
+"name": "Champion Zerato",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c4001",
+"name": "Chaos Inquisitor",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c4025",
+"name": "Chaos Sect Axe",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c1027",
+"name": "Charles",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c1009",
+"name": "Charlotte",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c1049",
+"name": "Chloe",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c1101",
+"name": "Choux",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c3123",
+"name": "Christy",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c3025",
+"name": "Church of Ilryos Axe",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c1014",
+"name": "Cidd",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1028",
+"name": "Clarissa",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c3156",
+"name": "Claudia",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c2027",
+"name": "Closer Charles",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c1033",
+"name": "Coli",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c1099",
+"name": "Command Model Laika",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c4035",
+"name": "Commander Lorina",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c2080",
+"name": "Commander Pavel",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "light"
+},
+{
+"code": "c2089",
+"name": "Conqueror Lilias",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c1012",
+"name": "Corvus",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c2054",
+"name": "Crescent Moon Rin",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c2008",
+"name": "Crimson Armin",
+"grade": "4",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c1036",
+"name": "Crozet",
+"grade": "4",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c2012",
+"name": "Dark Corvus",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c2090",
+"name": "Death Dealer Ray",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "dark"
+},
+{
+"code": "c2053",
+"name": "Desert Jewel Basar",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c2095",
+"name": "Designer Lilibet",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c2022",
+"name": "Destina",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c1076",
+"name": "Diene",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c1021",
+"name": "Dingo",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c2129",
+"name": "Disciplinary Prefect Aria",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c1094",
+"name": "Dizzy",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c4073",
+"name": "Doll Maker Pearlhorizon",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c1037",
+"name": "Dominiel",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c3044",
+"name": "Doris",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c2106",
+"name": "Dragon Bride Senya",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c2132",
+"name": "Dragon King Sharun",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c3094",
+"name": "Eaton",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c1111",
+"name": "Eda",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c1134",
+"name": "Edward Elric",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1091",
+"name": "Elena",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c1142",
+"name": "Eligos",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c1105",
+"name": "Elphelt",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c3054",
+"name": "Elson",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c1148",
+"name": "Elvira",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c1116",
+"name": "Emilia",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c2113",
+"name": "Empyrean Ilynav",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c3022",
+"name": "Enott",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c1108",
+"name": "Ervalen",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1183",
+"name": "Estelle",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c2069",
+"name": "Eternal Wanderer Ludwig",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c5147",
+"name": "Eye of the Abyss Fumyr",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c3157",
+"name": "Ezra",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c5050",
+"name": "Fairytale Tenebria",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c2046",
+"name": "Faithless Lidica",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "light"
+},
+{
+"code": "c4003",
+"name": "Falconer Kluri",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c2002",
+"name": "Fallen Cecilia",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "dark"
+},
+{
+"code": "c1170",
+"name": "Fenne",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c1158",
+"name": "Fenris",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c1173",
+"name": "Fern",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c5111",
+"name": "Festive Eda",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c2032",
+"name": "Fighter Maya",
+"grade": "4",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c1110",
+"name": "Flan",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c3026",
+"name": "Free Spirit Tieria",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c1163",
+"name": "Frida",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c1172",
+"name": "Frieren",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c1147",
+"name": "Fumyr",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c1087",
+"name": "Furious",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c2035",
+"name": "General Purrgis",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c2001",
+"name": "Genesis Ras",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c3103",
+"name": "Glenn",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c3074",
+"name": "Gloomyrain",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c3101",
+"name": "Godmother",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c2086",
+"name": "Great Chief Khawana",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c5070",
+"name": "Guard Captain Krau",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c2018",
+"name": "Guider Aither",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c3024",
+"name": "Gunther",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c1153",
+"name": "Harsetti",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c1192",
+"name": "Haru",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c3135",
+"name": "Hasol",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "dark"
+},
+{
+"code": "c1039",
+"name": "Haste",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c3091",
+"name": "Hataan",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c3041",
+"name": "Hazel",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c1178",
+"name": "Hecate",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c3122",
+"name": "Helen",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c3023",
+"name": "Helga",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c2126",
+"name": "Hellion Lua",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c5016",
+"name": "Holiday Yufine",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c4141",
+"name": "Holy Flame Adin",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c3055",
+"name": "Hurado",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c1128",
+"name": "Hwayoung",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c3102",
+"name": "Ian",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c1113",
+"name": "Ilynav",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c1161",
+"name": "Immortal Wukong",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c2085",
+"name": "Inferno Khawazu",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c6017",
+"name": "Infinite Horizon Achates",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c4158",
+"name": "Inheritor Amiki",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c1024",
+"name": "Iseria",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c1182",
+"name": "Ivana",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c1130",
+"name": "Jack-O'",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c3131",
+"name": "Januta",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c3053",
+"name": "Jecht",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c3052",
+"name": "Jena",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c1055",
+"name": "Jenua",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c2006",
+"name": "Judge Kise",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c3011",
+"name": "Judith",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c3151",
+"name": "Juni",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1152",
+"name": "Kane",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1011",
+"name": "Karin",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c1073",
+"name": "Kawerik",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c1023",
+"name": "Kayron",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c1047",
+"name": "Ken",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1086",
+"name": "Khawana",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c1085",
+"name": "Khawazu",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c3084",
+"name": "Kikirat v2",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c3063",
+"name": "Kiris",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c1006",
+"name": "Kise",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c2028",
+"name": "Kitty Clarissa",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c1107",
+"name": "Kizuna AI",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c3003",
+"name": "Kluri",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c1070",
+"name": "Krau",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c6005",
+"name": "Lady of the Scales",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c1159",
+"name": "Laia",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c1109",
+"name": "Landy",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c6011",
+"name": "Last Piece Karin",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "light"
+},
+{
+"code": "c2070",
+"name": "Last Rider Krau",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c3163",
+"name": "Leah",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c3092",
+"name": "Lena",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c1029",
+"name": "Leo",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c5149",
+"name": "Lethe",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c1046",
+"name": "Lidica",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c1089",
+"name": "Lilias",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c1095",
+"name": "Lilibet",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c3153",
+"name": "Lilka",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c2079",
+"name": "Lionheart Cermia",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c2186",
+"name": "Lisette",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c2009",
+"name": "Little Queen Charlotte",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c2071",
+"name": "Lone Crescent Bellona",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c2125",
+"name": "Lone Wolf Peira",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c3035",
+"name": "Lorina",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c1031",
+"name": "Lots",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c1126",
+"name": "Lua",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c3113",
+"name": "Lucy",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c1069",
+"name": "Ludwig",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c1082",
+"name": "Luluca",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c1066",
+"name": "Luna",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c4044",
+"name": "Magic Scholar Doris",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c2049",
+"name": "Maid Chloe",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c2047",
+"name": "Martial Artist Ken",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c4041",
+"name": "Mascot Hazel",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c1032",
+"name": "Maya",
+"grade": "4",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c2073",
+"name": "Mediator Kawerik",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c1191",
+"name": "Mei Lin",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c3121",
+"name": "Melany",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1096",
+"name": "Melissa",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c0002",
+"name": "Mercedes",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c4023",
+"name": "Mercenary Helga",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c5089",
+"name": "Midnight Gala Lilias",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1122",
+"name": "Milim",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c3014",
+"name": "Mirsa",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "light"
+},
+{
+"code": "c3072",
+"name": "Mistychain",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c6024",
+"name": "Monarch of the Sword Iseria",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c3042",
+"name": "Montmorancy",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "ice"
+},
+{
+"code": "c6037",
+"name": "Moon Bunny Dominiel",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c1104",
+"name": "Mort",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c3033",
+"name": "Mucacha",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c1044",
+"name": "Mui",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c4062",
+"name": "Muse Rima",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c3132",
+"name": "Muwi",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c1151",
+"name": "Nahkwol",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c2109",
+"name": "Navy Captain Landy",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c3061",
+"name": "Nemunas",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c2165",
+"name": "New Kid Adin",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c2066",
+"name": "New Moon Luna",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c1189",
+"name": "Nil",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c2181",
+"name": "Notos",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c5082",
+"name": "Ocean Breeze Luluca",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c2072",
+"name": "Operator Sigret",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c3133",
+"name": "Orte",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c3045",
+"name": "Otillie",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c1080",
+"name": "Pavel",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c2087",
+"name": "Peacemaker Furious",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c3073",
+"name": "Pearlhorizon",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c1125",
+"name": "Peira",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c3125",
+"name": "Penelope",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c5154",
+"name": "Perfumer Byblis",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c3165",
+"name": "Pernilla",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c2110",
+"name": "Pirate Captain Flan",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c1112",
+"name": "Politis",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c2188",
+"name": "Psyche",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "aether"
+},
+{
+"code": "c1035",
+"name": "Purrgis",
+"grade": "4",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c3005",
+"name": "Pyllis",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "dark"
+},
+{
+"code": "c3164",
+"name": "Ragnvald",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c1115",
+"name": "Ram",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c1118",
+"name": "Ran",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c1001",
+"name": "Ras",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c1019",
+"name": "Ravi",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1090",
+"name": "Ray",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c1114",
+"name": "Rem",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c2074",
+"name": "Remnant Violet",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c1193",
+"name": "Renoa",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c2102",
+"name": "Requiem Roana",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c3075",
+"name": "Requiemroar",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "dark"
+},
+{
+"code": "c4051",
+"name": "Researcher Carrot",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c3160",
+"name": "Revna",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c2185",
+"name": "Rhianna and Luciella",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c4013",
+"name": "Righteous Thief Roozid",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c3034",
+"name": "Rikoris",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c3062",
+"name": "Rima",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c1121",
+"name": "Rimuru",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c1054",
+"name": "Rin",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c1168",
+"name": "Rinak",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1136",
+"name": "Riza Hawkeye",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c2029",
+"name": "Roaming Warrior Leo",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c1102",
+"name": "Roana",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c1169",
+"name": "Robin",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c1043",
+"name": "Romann",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c3013",
+"name": "Roozid",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1003",
+"name": "Rose",
+"grade": "4",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c1135",
+"name": "Roy Mustang",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c1022",
+"name": "Ruele of Light",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c1180",
+"name": "Ruiza",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c2015",
+"name": "Sage Baal & Sezan",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c2184",
+"name": "Salome",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c1177",
+"name": "Saria",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c4144",
+"name": "Savior Adin",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "light"
+},
+{
+"code": "c1060",
+"name": "Schniel",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c2131",
+"name": "School Nurse Yulha",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c1020",
+"name": "Schuri",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c2112",
+"name": "Sea Phantom Politis",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c6065",
+"name": "Sealed Eye Surin",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c5071",
+"name": "Seaside Bellona",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c1106",
+"name": "Senya",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c4142",
+"name": "Serene Purity Adin",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c1040",
+"name": "Serila",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c1176",
+"name": "Setsuka",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c1038",
+"name": "Sez",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c4005",
+"name": "Shadow Knight Pyllis",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "dark"
+},
+{
+"code": "c2003",
+"name": "Shadow Rose",
+"grade": "4",
+"job_cd": "knight",
+"attribute_cd": "dark"
+},
+{
+"code": "c1157",
+"name": "Shalltear",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1132",
+"name": "Sharun",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c4052",
+"name": "Shepherd Jena",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c2076",
+"name": "Shepherd of the Dark Diene",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c2017",
+"name": "Shooting Star Achates",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "dark"
+},
+{
+"code": "c1123",
+"name": "Shuna",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c1072",
+"name": "Sigret",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c1004",
+"name": "Silk",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c2048",
+"name": "Silver Blade Aramintha",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c4123",
+"name": "Silvertide Christy",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c2062",
+"name": "Sinful Angelica",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "dark"
+},
+{
+"code": "c1092",
+"name": "Sol",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c2111",
+"name": "Solitaria of the Snow",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c3104",
+"name": "Sonia",
+"grade": "3",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c2038",
+"name": "Specimen Sez",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "light"
+},
+{
+"code": "c2050",
+"name": "Specter Tenebria",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c2103",
+"name": "Spirit Eye Celine",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "light"
+},
+{
+"code": "c1174",
+"name": "Stark",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c1034",
+"name": "Straze",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c2127",
+"name": "Successor Taeyou",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "light"
+},
+{
+"code": "c5009",
+"name": "Summer Break Charlotte",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c4012",
+"name": "Summer's Disciple Alexa",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c5024",
+"name": "Summertime Iseria",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c1065",
+"name": "Surin",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c3155",
+"name": "Suthan",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c3015",
+"name": "Sven",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "dark"
+},
+{
+"code": "c5072",
+"name": "Swift Flagbearer Sigret",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c2088",
+"name": "Sylvan Sage Vivian",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c5033",
+"name": "Tactical Archetype Coli",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "ice"
+},
+{
+"code": "c1127",
+"name": "Taeyou",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c3152",
+"name": "Talaz",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c3154",
+"name": "Talia",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "light"
+},
+{
+"code": "c1067",
+"name": "Tamarinne",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c3032",
+"name": "Taranor Guard",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "ice"
+},
+{
+"code": "c3002",
+"name": "Taranor Royal Guard",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c2065",
+"name": "Tempest Surin",
+"grade": "4",
+"job_cd": "assassin",
+"attribute_cd": "light"
+},
+{
+"code": "c1050",
+"name": "Tenebria",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c2148",
+"name": "Tidal Rift Elvira",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c3021",
+"name": "Tieria",
+"grade": "3",
+"job_cd": "warrior",
+"attribute_cd": "fire"
+},
+{
+"code": "c2082",
+"name": "Top Model Luluca",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c1171",
+"name": "Tori",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+},
+{
+"code": "c2036",
+"name": "Troublemaker Crozet",
+"grade": "4",
+"job_cd": "knight",
+"attribute_cd": "dark"
+},
+{
+"code": "c2023",
+"name": "Twisted Eidolon Kayron",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "light"
+},
+{
+"code": "c1042",
+"name": "Tywin",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c4004",
+"name": "Unbound Knight Arowell",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c5112",
+"name": "Uncharted Pioneer Politis",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c2101",
+"name": "Urban Shadow Choux",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "dark"
+},
+{
+"code": "c4143",
+"name": "Verdant Adin",
+"grade": "3",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1150",
+"name": "Veronica",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "fire"
+},
+{
+"code": "c1166",
+"name": "Victorika",
+"grade": "4",
+"job_cd": "knight",
+"attribute_cd": "fire"
+},
+{
+"code": "c4103",
+"name": "Vigilante Leader Glenn",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "wind"
+},
+{
+"code": "c1007",
+"name": "Vildred",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1074",
+"name": "Violet",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "wind"
+},
+{
+"code": "c1088",
+"name": "Vivian",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c3065",
+"name": "Wanda",
+"grade": "3",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c2004",
+"name": "Wanderer Silk",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "light"
+},
+{
+"code": "c6014",
+"name": "Wandering Prince Cidd",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c2020",
+"name": "Watcher Schuri",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "light"
+},
+{
+"code": "c6020",
+"name": "Westwind Executioner Schuri",
+"grade": "4",
+"job_cd": "ranger",
+"attribute_cd": "dark"
+},
+{
+"code": "c6050",
+"name": "Witch of the Mere Tenebria",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "light"
+},
+{
+"code": "c6003",
+"name": "Wretched Rose",
+"grade": "4",
+"job_cd": "manauser",
+"attribute_cd": "light"
+},
+{
+"code": "c3134",
+"name": "Yoonryoung",
+"grade": "3",
+"job_cd": "knight",
+"attribute_cd": "light"
+},
+{
+"code": "c1162",
+"name": "Young Senya",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "wind"
+},
+{
+"code": "c1016",
+"name": "Yufine",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c1131",
+"name": "Yulha",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "wind"
+},
+{
+"code": "c1030",
+"name": "Yuna",
+"grade": "5",
+"job_cd": "ranger",
+"attribute_cd": "ice"
+},
+{
+"code": "c1119",
+"name": "Zahhak",
+"grade": "5",
+"job_cd": "warrior",
+"attribute_cd": "wind"
+},
+{
+"code": "c4071",
+"name": "Zealot Carmainerose",
+"grade": "3",
+"job_cd": "mage",
+"attribute_cd": "fire"
+},
+{
+"code": "c1083",
+"name": "Zeno",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c1010",
+"name": "Zerato",
+"grade": "4",
+"job_cd": "mage",
+"attribute_cd": "ice"
+},
+{
+"code": "c1133",
+"name": "Zio",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "dark"
+},
+{
+"code": "c1138",
+"name": "ae-GISELLE",
+"grade": "5",
+"job_cd": "mage",
+"attribute_cd": "wind"
+},
+{
+"code": "c1137",
+"name": "ae-KARINA",
+"grade": "5",
+"job_cd": "knight",
+"attribute_cd": "ice"
+},
+{
+"code": "c1140",
+"name": "ae-NINGNING",
+"grade": "5",
+"job_cd": "manauser",
+"attribute_cd": "fire"
+},
+{
+"code": "c1139",
+"name": "ae-WINTER",
+"grade": "5",
+"job_cd": "assassin",
+"attribute_cd": "fire"
+}
+]
