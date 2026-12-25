@@ -8,7 +8,8 @@ const SETS = {
   set_revenge: "Revenge", set_scar: "Injury", set_speed: "Speed", set_vampire: "Lifesteal", set_shield: "Protection", set_torrent: "Torrent",
   set_revenant: "Reversal", set_riposte: "Riposte", set_chase: "Pursuit", set_opener: "Warfare", set_weak: "Weakening", set_might: "Fervor",
 };
-const SERVERS = { world_global: "Global", world_kor: "Korea", world_asia: "Asia", world_jpn: "Japan", world_eu: "Europe" };
+const FOUNDRY = "world_steam";
+const SERVERS = { [FOUNDRY]: "Foundry", world_global: "Global", world_kor: "Korea", world_asia: "Asia", world_jpn: "Japan", world_eu: "Europe" };
 const PREBANS = [["me", 0], ["me", 1], ["foe", 0], ["foe", 1]];
 
 const $ = id => document.getElementById(id);
@@ -30,7 +31,12 @@ const store = {
 };
 
 let heroes, byCode, engine, gear, tiers, meta;
-let missing = new Set(store.get("missing", []));
+let server = store.get("server", FOUNDRY);
+if (!SERVERS[server]) server = FOUNDRY;
+// Each server is its own account, so each has its own list of heroes I don't have.
+const loadMissing = () => new Set(store.get("missing." + server, store.get("missing", [])));
+const saveMissing = () => store.set("missing." + server, [...missing]);
+let missing = loadMissing();
 let element = null;
 let draft = store.get("draft", null) || fresh();
 
@@ -39,6 +45,7 @@ function fresh(first = store.get("first", 0)) {
   return { first, picks: { me: Array(5).fill(null), foe: Array(5).fill(null) }, bans: { me: [null, null], foe: [null, null] }, skip: false, active: null, steps: [] };
 }
 const has = code => !missing.has(code);
+const onServer = code => engine.m.keep[code] !== 0;
 const nameOf = code => byCode.get(code)?.name ?? code;
 const sideOf = who => (who === "me") === (draft.first === 0) ? 0 : 1;
 const whoIs = side => sideOf("me") === side ? "me" : "foe";
@@ -88,7 +95,7 @@ function undo() {
 }
 function lack(code) {
   missing.add(code);
-  store.set("missing", [...missing]);
+  saveMissing();
   render();
 }
 
@@ -195,7 +202,8 @@ function buildGrid() {
 function paintGrid() {
   const q = plain($("search").value), gone = new Set(used());
   for (const { h, b, key } of gridButtons) {
-    b.hidden = !(key.includes(q) && (!element || h.attribute_cd === element));
+    // A hero this server does not have stays reachable by name, in case an enemy turns up with it.
+    b.hidden = !(key.includes(q) && (!element || h.attribute_cd === element) && (q || onServer(h.code)));
     b.classList.toggle("gone", gone.has(h.code));
   }
 }
@@ -233,10 +241,11 @@ function renderTiers() {
 // ---- my heroes
 function renderRoster() {
   const q = plain($("roster-search").value);
-  $("roster-title").textContent = `Heroes I have (${heroes.filter(h => has(h.code)).length} of ${heroes.length})`;
-  $("roster-grid").replaceChildren(...heroes.filter(h => plain(h.name).includes(q)).map(h => el("button", {
+  const pool = heroes.filter(h => onServer(h.code));
+  $("roster-title").textContent = `Heroes I have on ${SERVERS[server]} (${pool.filter(h => has(h.code)).length} of ${pool.length})`;
+  $("roster-grid").replaceChildren(...pool.filter(h => plain(h.name).includes(q)).map(h => el("button", {
     class: `hero${has(h.code) ? "" : " off"}`, style: color(h.code), "aria-pressed": String(has(h.code)), title: h.name,
-    onclick: () => { has(h.code) ? missing.add(h.code) : missing.delete(h.code); store.set("missing", [...missing]); renderRoster(); },
+    onclick: () => { has(h.code) ? missing.add(h.code) : missing.delete(h.code); saveMissing(); renderRoster(); },
   }, face(h.code), el("span", { class: "label" }, h.name))));
 }
 
@@ -258,7 +267,7 @@ async function importGear(file) {
     const { owned, unknown } = readGear(await file.text(), heroes);
     if (!owned.size) throw new Error("no match");
     missing = new Set(heroes.map(h => h.code).filter(c => !owned.has(c)));
-    store.set("missing", [...missing]);
+    saveMissing();
     note.textContent = `Imported ${owned.size} heroes.` + (unknown.size ? ` Not recognised: ${[...unknown].slice(0, 8).join(", ")}${unknown.size > 8 ? "…" : ""}.` : "");
     renderRoster();
   } catch {
@@ -279,9 +288,11 @@ function about() {
   const text = when.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
   $("updated").textContent = `Last updated ${text}` + (days >= 2 ? ` (${days} days ago)` : "");
   $("updated").classList.toggle("old", days >= 2);
-  const t = meta.test, line = (n, r) => `${n}: ${pct(r.top5.win_rate)} wins when players took one of its top 5 (${r.top5.picks_matched.toLocaleString()} picks), names the winner ${(100 * r.winner_accuracy).toFixed(1)}% of the time.`;
+  const here = meta[server === FOUNDRY ? "foundry" : "main"], t = here.test, line = (n, r) => `${n}: ${pct(r.top5.win_rate)} wins when players took one of its top 5 (${r.top5.picks_matched.toLocaleString()} picks), names the winner ${(100 * r.winner_accuracy).toFixed(1)}% of the time.`;
   $("about").replaceChildren(
-    el("p", {}, `Built from ${meta.matches.toLocaleString()} matches of the top 100 players on each server, ${meta.oldest.slice(0, 10)} to ${meta.newest.slice(0, 10)}.`),
+    el("p", {}, server === FOUNDRY
+      ? `Foundry: built from ${here.matches.toLocaleString()} matches of its top 100 players, ${here.oldest.slice(0, 10)} to ${here.newest.slice(0, 10)}. Heroes nobody there has are hidden until one is picked in a match; search still finds them. Limited heroes count for less the more rarely Foundry players pick them, and so do heroes with under 30 games there.`
+      : `Built from ${here.matches.toLocaleString()} matches of the top 100 players on Global, Korea, Asia, Japan and Europe, ${here.oldest.slice(0, 10)} to ${here.newest.slice(0, 10)}. These servers play each other, so they share the same advice.`),
     t.engine.top5.win_rate !== null && t.simple.top5.win_rate !== null ? el("p", {}, `Tested on the newest ${t.test.toLocaleString()} matches. ${line("This engine", t.engine)} ${line("Highest win rate only", t.simple)}`) : null,
     el("p", {}, "It only recommends picks and never touches the game. Not affiliated with Smilegate. Images belong to Smilegate and load from the official site."));
 }
@@ -292,9 +303,36 @@ async function load(name) {
   return r.json();
 }
 
+const ready = {}; // engine and gear per data set, kept after the first load
+async function advisor(id) {
+  const prefix = id === FOUNDRY ? "foundry-" : "";
+  const [model, sets] = ready[prefix] ?? await Promise.all([load(prefix + "model"), load(prefix + "gear")]);
+  ready[prefix] = [model instanceof Engine ? model : new Engine(model), sets];
+  return ready[prefix];
+}
+
+async function changeServer(id) {
+  $("server").disabled = true;
+  try {
+    [engine, gear] = await advisor(id);
+    server = id;
+    store.set("server", id);
+    missing = loadMissing();
+    $("f-server").value = id;
+    $("import-note").textContent = "";
+    about();
+    buildGrid();
+    show(["draft", "tiers", "roster"].find(tab => !$(tab).hidden));
+  } catch (e) {
+    console.error(e);
+    $("server").value = server;
+    $("turn").textContent = `The ${SERVERS[id]} data didn't load. Check your connection and try again.`;
+  }
+  $("server").disabled = false;
+}
+
 async function start() {
-  let model;
-  try { [heroes, model, gear, tiers, meta] = await Promise.all(["heroes", "model", "gear", "tiers", "meta"].map(load)); }
+  try { [heroes, tiers, meta, [engine, gear]] = await Promise.all([...["heroes", "tiers", "meta"].map(load), advisor(server)]); }
   catch (e) {
     console.error(e);
     document.querySelectorAll(".page").forEach(p => p.hidden = true);
@@ -303,12 +341,15 @@ async function start() {
   }
   // A hero that is already in matches but not yet in the official list still shows up, by code.
   const listed = new Set(heroes.map(h => h.code));
-  for (const code of model.codes) if (!listed.has(code)) heroes.push({ code, name: code });
+  for (const code of new Set([...meta.unnamed, ...engine.m.codes])) if (!listed.has(code)) heroes.push({ code, name: code });
   byCode = new Map(heroes.map(h => [h.code, h]));
-  engine = new Engine(model);
   for (const kind of ["picks", "bans"]) for (const who of ["me", "foe"]) draft[kind][who] = draft[kind][who].map(c => byCode.has(c) ? c : null);
 
   $("f-server").append(el("option", { value: "" }, "All"), ...[...new Set(tiers.groups.map(g => g.server))].map(s => el("option", { value: s }, SERVERS[s] ?? s)));
+  $("f-server").value = server;
+  $("server").append(...Object.entries(SERVERS).map(([id, name]) => el("option", { value: id }, name)));
+  $("server").value = server;
+  $("server").addEventListener("change", e => changeServer(e.target.value));
   $("f-season").append(el("option", { value: "" }, "All"), ...tiers.seasons.map(s => el("option", { value: s.code }, s.name)));
   if (tiers.seasons[0]) $("f-season").value = tiers.seasons[0].code;
   $("elements").replaceChildren(...ELEMENTS.map(([id, label]) => el("button", {
@@ -328,7 +369,7 @@ async function start() {
   });
   for (const id of ["f-server", "f-season", "f-side", "f-low"]) $(id).addEventListener("change", renderTiers);
   $("roster-search").addEventListener("input", renderRoster);
-  $("all-on").addEventListener("click", () => { missing.clear(); store.set("missing", []); renderRoster(); });
+  $("all-on").addEventListener("click", () => { missing.clear(); saveMissing(); renderRoster(); });
   $("gearfile").addEventListener("change", e => { const f = e.target.files[0]; if (f) importGear(f); e.target.value = ""; });
 
   addEventListener("hashchange", () => { const tab = location.hash.slice(1); if (["draft", "tiers", "roster"].includes(tab) && $(tab).hidden) show(tab); });

@@ -19,6 +19,8 @@ export class Engine {
     this.m = m;
     this.H = m.codes.length;
     this.index = new Map(m.codes.map((c, i) => [c, i]));
+    // Below 1: rarely owned or rarely played on this server. 0: nobody there has the hero.
+    this.keep = m.codes.map(c => m.keep?.[c] ?? 1);
     for (const k of ["synergy", "matchup"]) this[k] = unpack(m[k], 10000);
     for (const k of ["withLift", "vsLift"]) this[k] = unpack(m[k], 5000);
     for (const k of ["withN", "withW", "vsN", "vsW"]) this[k] = unpack(m[k], 1);
@@ -39,13 +41,16 @@ export class Engine {
     const rows = [];
     for (let h = 0; h < H; h++) {
       const code = m.codes[h];
-      if (taken.has(code) || !allowed(code)) continue;
+      if (taken.has(code) || !allowed(code) || !this.keep[h]) continue;
       const risk = slot === PROTECTED ? 0 : m.risk[h];
       let fight = m.base[side][STAGE[slot]][h];
       for (const x of a) fight += this.synergy[x * H + h];
       for (const x of b) fight -= this.matchup[x * H + h];
       rows.push({ code, h, risk, score: (1 - risk) * fight + risk * m.banned[h] });
     }
+    // Heroes with keep below 1 hold on to only part of their lead over the fifth best other hero.
+    const fifth = rows.filter(r => this.keep[r.h] >= 1).map(r => r.score).sort((x, y) => y - x)[4];
+    for (const r of rows) if (this.keep[r.h] < 1 && r.score > fifth) r.score = fifth + this.keep[r.h] * (r.score - fifth);
     rows.sort((x, y) => y.score - x.score || x.h - y.h);
     return rows.slice(0, count).map(r => ({ ...r, ...this.games(r.h), reason: this.reason(r.h, side, slot, a, b) }));
   }
@@ -87,7 +92,7 @@ export class Engine {
     const rows = [];
     let total = 0;
     for (let h = 0; h < H; h++) {
-      if (taken.has(m.codes[h])) continue;
+      if (taken.has(m.codes[h]) || !this.keep[h]) continue;
       let s = m.prior[side][slot][h];
       for (const x of a) s += this.withLift[x * H + h];
       for (const x of b) s += this.vsLift[x * H + h];

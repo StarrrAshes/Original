@@ -20,6 +20,7 @@ a { color: var(--mine); }
 code { font-size: .92em; }
 
 .top { display: flex; align-items: center; gap: 20px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+.top select { padding: 0 10px; }
 .top nav { display: flex; gap: 4px; }
 .top nav button { background: none; border-color: transparent; color: var(--soft); }
 .top nav button[aria-current] { color: var(--text); background: var(--raised); }
