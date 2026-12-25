@@ -288,11 +288,12 @@ def train(t, rows, cfg, others=()):
 
 def discount(score, keep):
     """Heroes with keep below 1 (rarely owned or rarely played here) hold on to only that share of
-    their lead over the fifth best other hero. keep 0 means nobody on this server has the hero."""
+    their lead over the middle one of all other heroes. keep 0 means nobody here has the hero."""
     if (keep >= 1).all():
         return score
-    fifth = -np.partition(-np.where(keep >= 1, score, -np.inf), 4, 1)[:, 4:5]
-    lead = np.where(score > fifth, fifth + keep * (np.maximum(score, fifth) - fifth), score)
+    usual = np.sort(np.where(keep >= 1, -score, np.inf), 1)  # best first, unavailable ones last
+    middle = -np.take_along_axis(usual, np.isfinite(usual).sum(1)[:, None] // 2, 1)
+    lead = np.where(score > middle, middle + keep * (np.maximum(score, middle) - middle), score)
     return np.where(keep <= 0, -np.inf, np.where(keep < 1, lead, score))
 
 
