@@ -134,6 +134,23 @@ export class Engine {
     return rows.sort((x, y) => y.v - x.v || x.slot - y.slot);
   }
 
+  // Game plan from past fights, for the heroes left after the bans. Mirrors advise() in scripts/plan.py.
+  plan(mine, foes) {
+    const p = this.m.plan;
+    if (!p) return null;
+    const H = p.heroes, CLEAR = 0.02, AVOID = 0.05;
+    const ranked = l => l.filter(c => H[c]).sort((a, b) => H[b].focus - H[a].focus);
+    const lean = l => l.reduce((s, c) => s + (H[c]?.lean ?? 0), 0);
+    const order = ranked(foes), own = ranked(mine), sure = order.length > 0 && H[order[0]].focus >= CLEAR;
+    const target = !order.length ? null : sure ? order[0] : order.reduce((a, b) => H[b].dealt > H[a].dealt ? b : a);
+    const end = order.at(-1), edge = lean(mine) - lean(foes), goal = edge > p.clear ? "fast" : edge < -p.clear ? "slow" : "even";
+    // Name the team that leans the most, with its heroes' own results.
+    const team = Math.abs(lean(mine)) >= Math.abs(lean(foes)) ? "mine" : "foes";
+    const sum = k => (team === "mine" ? mine : foes).filter(c => H[c]).reduce(([n, w], c) => [n + H[c][k][0], w + H[c][k][1]], [0, 0]);
+    return { target, sure, last: end && H[end].focus <= -AVOID && end !== target ? end : null,
+      protect: own.length && H[own[0]].focus >= CLEAR ? own[0] : null, goal, team, short: sum("short"), long: sum("long") };
+  }
+
   // Which of my heroes the enemy usually bans.
   banTarget(mine) {
     return mine.map((code, slot) => ({ code, slot, risk: this.m.risk[this.index.get(code)] ?? 0 }))

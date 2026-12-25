@@ -26,17 +26,19 @@ ORDER = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 2), (1, 2), (1, 3), (0, 3), (0, 4),
 
 
 def load_matches():
-    matches = {}
-    seen = {}
+    matches, seen, fights = {}, {}, {}
     for path in sorted(glob.glob(os.path.join(ROOT, "data", "matches", "*.jsonl.gz"))):
         with gzip.open(path, "rt", encoding="utf8") as f:
             for line in f:
                 m = json.loads(line)
                 seen[m["id"]] = seen.get(m["id"], 0) | m["seen"]
+                if "fight" in m:
+                    fights[m["id"]] = m["fight"]
                 if "date" in m:
                     matches.setdefault(m["id"], m)
     for i, m in matches.items():
         m["seen"] = seen[i]
+        m["fight"] = fights.get(i)  # matches saved before 2026-12-25 may lack it
     return sorted(matches.values(), key=lambda m: m["date"])
 
 

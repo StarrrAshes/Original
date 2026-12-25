@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 import numpy as np
 
 import backtest
+import plan
 from engine import ROOT, Table, block, discount, known, load_matches, train
 
 OUT = os.path.join(ROOT, "site", "data")
@@ -21,6 +22,7 @@ SIDES = ("first", "second")
 ENGINE_DAYS = 120  # older matches stay in the tier list but no longer shape the advice
 FOUNDRY = "world_steam"  # plays only against itself and lacks some heroes, so it gets its own engine
 USUAL = "c5089"  # Midnight Gala Lilias
+ENOUGH_FIGHTS = 1000  # before a server gets a game plan
 
 
 def read(name):
@@ -38,7 +40,7 @@ def pack(matrix, scale):
     return base64.b64encode(whole.astype("<i2").tobytes()).decode()
 
 
-def model_file(t, model, keep=()):
+def model_file(t, model, fights, keep=()):
     H, rows = t.H, np.arange(t.M)
     b1, b2, b3, b4 = model.beta
     g1, g2 = model.gamma
@@ -79,6 +81,7 @@ def model_file(t, model, keep=()):
         return np.round(np.asarray(x, float), d).tolist()
 
     return {
+        "plan": plan.learn(fights) if len(fights) >= ENOUGH_FIGHTS else None,
         "codes": t.heroes, "keep": {**{c: float(k) for c, k in zip(t.heroes, t.keep) if k < 1}, **dict(keep)},
         "base": r(b1 * model.base), "risk": r(model.ban_rate), "banned": r(b4 * model.banned),
         "prior": r(model.prior), "presence": r(presence), "prebanRate": r(preban_rate), "strength": r(model.p),
@@ -151,7 +154,7 @@ def tier_file(matches, seasons):
             "groups": [{"season": k[0], "server": k[1], "side": k[2], "n": g["n"], "heroes": g["h"]} for k, g in sorted(groups.items())]}
 
 
-def parity_file(t, model, count=200):
+def parity_file(t, model, tips, count=200):
     """Answers from this engine, so tests/parity.html can confirm the website computes the same."""
     rng = np.random.default_rng(7)
     cases = []
@@ -169,6 +172,9 @@ def parity_file(t, model, count=200):
                       "out": name(np.flatnonzero(t.prebanned[row])), "top": name(top), "scores": score[top].round(4).tolist(),
                       "next": name(likely), "nextScores": enemy[likely].round(4).tolist(),
                       "full": [name(t.picks[row, side]), name(t.picks[row, 1 - side])], "ban": int(ban)})
+        if tips:
+            left = [[t.heroes[c] for j, c in enumerate(t.picks[row, s]) if j != t.ban[row, s]] for s in (side, 1 - side)]
+            cases[-1]["left"], cases[-1]["plan"] = left, plan.advise(tips, *left)
     return cases
 
 
@@ -232,18 +238,22 @@ def main():
     unnamed = [c for c in both.heroes if c not in names]
     gear = gear_file(rest, artifacts)
 
-    def about(part, test):
-        return {"matches": len(part), "oldest": part[0]["date"], "newest": part[-1]["date"], "test": test}
+    fought = [[m for m in part if m["fight"]] for part in (rest, here)]
+    main_file, foundry_file = model_file(t, model, fought[0]), model_file(foundry, f_model, fought[1], missing)
+
+    def about(part, test, fights):
+        return {"matches": len(part), "oldest": part[0]["date"], "newest": part[-1]["date"], "test": test,
+                "plan": plan.test(fights) if len(fights) >= ENOUGH_FIGHTS else None}
 
     files = {
         "heroes.json": heroes,
-        "model.json": model_file(t, model),
+        "model.json": main_file,
         "gear.json": gear,
-        "foundry-model.json": model_file(foundry, f_model, missing),
+        "foundry-model.json": foundry_file,
         "foundry-gear.json": {**gear, **gear_file(here, artifacts, least=30)},
         "tiers.json": tier_file(matches, read("seasons.json")),
         "meta.json": {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "matches": len(matches),
-                      "unnamed": unnamed, "main": about(rest, report), "foundry": about(here, f_report)},
+                      "unnamed": unnamed, "main": about(rest, report, fought[0]), "foundry": about(here, f_report, fought[1])},
     }
     tmp = OUT + ".new"
     shutil.rmtree(tmp, ignore_errors=True)
@@ -255,7 +265,7 @@ def main():
     os.replace(tmp, OUT)
     os.makedirs(os.path.join(ROOT, "tests"), exist_ok=True)
     with open(os.path.join(ROOT, "tests", "parity.json"), "w", encoding="utf8") as f:
-        json.dump({"model": parity_file(t, model), "foundry-model": parity_file(foundry, f_model)}, f, separators=(",", ":"))
+        json.dump({"model": parity_file(t, model, main_file["plan"]), "foundry-model": parity_file(foundry, f_model, foundry_file["plan"])}, f, separators=(",", ":"))
     print(f"OK {len(matches)} matches, {len(here)} on Foundry, {both.H} heroes used, unnamed: {unnamed}")
 
 

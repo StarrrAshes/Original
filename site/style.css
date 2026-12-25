@@ -68,6 +68,15 @@ code { font-size: .92em; }
 .pick .acts { display: flex; gap: 8px; }
 .pick .acts button { min-height: 36px; font-size: 13px; padding: 0 12px; }
 .pick .acts .take { background: var(--mine); border-color: var(--mine); color: #0b1a1d; font-weight: 600; }
+.pick.tip { grid-template-columns: 56px minmax(0, 1fr); }
+.label { color: var(--soft); font-size: 13px; }
+.goal { padding: 12px 0; } .goal .name { font-size: 18px; font-weight: 650; }
+.left { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.left > span { width: 56px; font-weight: 600; color: var(--mine); } .left.foe > span { color: var(--foe); }
+.left button { width: 44px; min-height: 44px; height: 44px; padding: 0; overflow: hidden; }
+.left button > * { width: 100%; height: 100%; object-fit: cover; display: block; } .left button > .noface { display: grid; }
+.left button.out { border-color: var(--foe); } .left button.out > * { filter: grayscale(1); opacity: .35; }
+.left button:disabled { cursor: default; }
 .low { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--warn); border-radius: 4px; color: var(--warn); font-size: 12px; font-weight: 500; white-space: nowrap; }
 .likely { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
 .likely button { min-height: 0; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; line-height: 1.25; text-align: center; background: var(--panel); }

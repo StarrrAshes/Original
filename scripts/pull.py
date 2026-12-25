@@ -6,6 +6,7 @@ numbers are used in memory to ask for matches and are never written to disk.
 
     python scripts/pull.py                  top 100 of every server
     python scripts/pull.py --players 5 --servers world_global    small test
+    python scripts/pull.py --refill --servers world_steam        also add fight results to matches saved without them
 
 Stops with exit code 1, and says why, if requests keep failing or a field the
 site normally sends is missing. Players finished before that point are kept.
@@ -110,6 +111,22 @@ def side(deck, team_text, server):
     }, any(need(flags[c], "first_pick", "deck") == 1 for c in picks)
 
 
+FIGHT = ("attack_damage", "receive_damage", "recovery", "kill_count", "mvp", "respawn")
+
+
+def fight(raw, first, second, i_first):
+    """How the fight went: per hero, in pick order, the FIGHT numbers and the starting turn gauge (100 moves first)."""
+    where = "getBattleList"
+    gauge = {need(g, "hero_code", "gauge"): need(g, "energy", "gauge")
+             for g in embedded(need(raw, "energyGauge", where), "energy_gauge", "gauge")}
+    out = {"turns": need(raw, "turn", where), "seconds": need(raw, "battle_time", where)}
+    mine, theirs = need(raw, "teamBettleInfo", where), need(raw, "teamBettleInfoenemy", where)
+    for name, team, text in (("first", first, mine if i_first else theirs), ("second", second, theirs if i_first else mine)):
+        heroes = {h["hero_code"]: h for h in embedded(text, "my_team", "team info")}
+        out[name] = [[round(need(heroes[c], k, "team info")) for k in FIGHT] + [gauge.get(c)] for c in team["picks"]]
+    return out
+
+
 def parse(raw):
     """Return (match, seen) or None for a match without a full draft."""
     where = "getBattleList"
@@ -141,6 +158,7 @@ def parse(raw):
         "winner": "first" if (result == 1) == i_first else "second",
         "first": first,
         "second": second,
+        "fight": fight(raw, first, second, i_first),
     }
     return match, 1 if i_first else 2
 
@@ -163,7 +181,8 @@ def compress(path):
     os.remove(path)
 
 
-def load_seen():
+def load_seen(fights=None):
+    """Which matches are saved, and from whose list. Adds the ids of those with fight results to `fights`."""
     seen = {}
     for path in glob.glob(os.path.join(MATCH_DIR, "*.jsonl")):
         compress(path)
@@ -172,12 +191,15 @@ def load_seen():
             for line in f:
                 m = json.loads(line)
                 seen[m["id"]] = seen.get(m["id"], 0) | m["seen"]
+                if fights is not None and "fight" in m:
+                    fights.add(m["id"])
     return seen
 
 
 def pull(args, log):
     api = Api()
-    seen = load_seen()
+    fights = set()
+    seen = load_seen(fights)
     before = len(seen)
     seasons = api.call("getSeasonList")
     if not seasons:
@@ -190,7 +212,7 @@ def pull(args, log):
     with open(os.path.join(ROOT, "data", "seasons.json"), "w", encoding="utf8") as f:
         json.dump(names, f, indent=1)
 
-    stats = {"players": 0, "new": 0, "duplicates": 0, "incomplete": 0}
+    stats = {"players": 0, "new": 0, "duplicates": 0, "incomplete": 0, "refilled": 0}
     os.makedirs(MATCH_DIR, exist_ok=True)
     path = os.path.join(MATCH_DIR, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%S") + ".jsonl")
     out = open(path, "a", encoding="utf8")
@@ -225,7 +247,7 @@ def pull(args, log):
                             stats["incomplete"] += 1
                             continue
                         match, view = parsed
-                        if seen.get(match["id"], 0) & view:
+                        if seen.get(match["id"], 0) & view and not args.refill:
                             reached_known = True  # this player's older matches are already here
                             break
                         fresh.append((match, view))
@@ -237,6 +259,10 @@ def pull(args, log):
                 batch = []
                 for match, view in reversed(fresh):
                     known = seen.get(match["id"], 0)
+                    if known and match["id"] not in fights:
+                        stats["refilled"] += 1
+                        batch.append({"id": match["id"], "seen": view, "fight": match["fight"]})
+                    fights.add(match["id"])
                     if known & view:
                         continue
                     seen[match["id"]] = known | view
@@ -262,6 +288,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--players", type=int, default=100, help="players per server")
     p.add_argument("--servers", nargs="+", default=SERVERS, choices=SERVERS)
+    p.add_argument("--refill", action="store_true", help="read every list in full and add missing fight results")
     p.add_argument("--raw", help="also append raw responses to this file (debugging only, holds player data)")
     args = p.parse_args()
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)

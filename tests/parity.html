@@ -7,7 +7,7 @@
 import { Engine } from "../site/engine.js";
 const get = async f => (await fetch(f, { cache: "no-store" })).json();
 const all = await get("parity.json"), wrong = [];
-let ms = 0, count = 0;
+let ms = 0, count = 0, plans = 0;
 for (const [name, cases] of Object.entries(all)) {
 const engine = new Engine(await get(`../site/data/${name}.json`));
 count += cases.length;
@@ -21,8 +21,13 @@ for (const c of cases) {
   if (top.some((p, i) => Math.abs(p.score - c.scores[i]) > 0.003)) wrong.push(["picks", c.top, top.map(p => p.code)]);
   if (next.some((p, i) => Math.abs(p.s - c.nextScores[i]) > 0.003)) wrong.push(["next", c.next, next.map(p => p.code), c.nextScores, next.map(p => p.s)]);
   if (ban !== c.ban) wrong.push(["ban", c.ban, ban]);
+  if (c.plan) {
+    const plan = engine.plan(...c.left);
+    plans++;
+    if (Object.keys(c.plan).some(k => plan[k] !== c.plan[k])) wrong.push(["plan", c.plan, plan]);
+  }
 }
 }
-window.result = { cases: count, wrong: wrong.length, msPerUpdate: +(ms / count).toFixed(2), examples: wrong.slice(0, 3) };
+window.result = { cases: count, plans, wrong: wrong.length, msPerUpdate: +(ms / count).toFixed(2), examples: wrong.slice(0, 3) };
 document.getElementById("out").textContent = JSON.stringify(window.result, null, 1);
 </script>
