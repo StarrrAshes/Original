@@ -247,6 +247,7 @@ def main():
 
     files = {
         "heroes.json": heroes,
+        "kits.json": {k: v for k, v in read("kits.json").items() if k != "about"},
         "model.json": main_file,
         "gear.json": gear,
         "foundry-model.json": foundry_file,
