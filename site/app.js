@@ -64,6 +64,8 @@ const sideOf = who => (who === "me") === (draft.first === 0) ? 0 : 1;
 const whoIs = side => sideOf("me") === side ? "me" : "foe";
 const other = who => who === "me" ? "foe" : "me";
 const used = () => [...draft.picks.me, ...draft.picks.foe, ...draft.bans.me, ...draft.bans.foe].filter(Boolean);
+// Both sides preban at the same time, so both may ban the same hero. One side can't ban it twice.
+const blocked = slot => slot?.kind === "bans" ? [...draft.picks.me, ...draft.picks.foe, ...draft.bans[slot.who]].filter(Boolean) : used();
 const banned = () => [...draft.bans.me, ...draft.bans.foe].filter(Boolean);
 const team = who => draft.picks[who].filter(Boolean);
 const color = code => `--c:var(--${byCode.get(code)?.attribute_cd ?? "line"})`;
@@ -86,7 +88,7 @@ const nextFor = who => { const i = draft.picks[who].indexOf(null); return i < 0 
 
 function place(code) {
   const slot = openSlot();
-  if (!slot || used().includes(code)) return;
+  if (!slot || blocked(slot).includes(code)) return;
   draft[slot.kind][slot.who][slot.i] = code;
   draft.steps.push(slot);
   draft.active = null;
@@ -233,9 +235,10 @@ function gamePlan(guess) {
 function advice(slot) {
   const box = $("advice"), parts = [], mine = team("me"), foes = team("foe"), out = banned();
   if (slot?.kind === "bans") {
-    const list = engine.prebans(sideOf("foe"), out);
-    parts.push(el("section", {}, el("h2", {}, "Preban these"),
-      el("div", { class: "likely" }, ...list.map(p => tile(p.code, [`${pct(p.w / p.n)} wins`, `picked ${pct(p.presence)} when open`]))),
+    const mineToBan = slot.who === "me";
+    parts.push(el("section", {}, el("h2", {}, mineToBan ? "Preban these" : "Enemy will likely preban"),
+      el("div", { class: "likely" }, ...(mineToBan ? engine.prebans(sideOf("foe"), out).map(p => tile(p.code, [`${pct(p.w / p.n)} wins`, `picked ${pct(p.presence)} when open`]))
+        : engine.usualBans(blocked(slot)).map(p => tile(p.code, [`banned in ${pct(p.rate)} of drafts`])))),
       el("div", { class: "controls", style: "margin:10px 0 0" }, el("button", { onclick: () => { draft.skip = true; draft.active = null; render(); } }, "Skip prebans"))));
   }
   if (!slot && foes.length === 5) {
@@ -292,7 +295,7 @@ function buildGrid() {
   $("grid").replaceChildren(...gridButtons.map(x => x.b));
 }
 function paintGrid() {
-  const q = plain($("search").value), gone = new Set(used());
+  const q = plain($("search").value), gone = new Set(blocked(openSlot()));
   for (const { h, b, key } of gridButtons) {
     // A hero this server does not have stays reachable by name, in case an enemy turns up with it.
     b.hidden = !(key.includes(q) && (!element || h.attribute_cd === element) && (q || onServer(h.code)));

@@ -121,6 +121,11 @@ export class Engine {
     return rows.filter(r => r.v > 0).sort((x, y) => y.v - x.v).slice(0, count);
   }
 
+  // Heroes most often prebanned, by either side.
+  usualBans(out, count = 4) {
+    return this.m.codes.map((code, h) => ({ code, rate: this.m.prebanRate[h] })).filter(r => r.rate > 0 && !out.includes(r.code)).sort((x, y) => y.rate - x.rate).slice(0, count);
+  }
+
   // Which of the enemy's five to ban after the draft.
   postban(foeSide, foes, mine) {
     const { m, H } = this, a = foes.map(c => this.index.get(c)), b = this.ids(mine);
