@@ -1,4 +1,5 @@
 import { Engine, ORDER, PROTECTED, LOW } from "./engine.js";
+import { wornGear, rate, bestTeams } from "./roster.js";
 
 const IMAGES = "https://static-pubcomm.onstove.com/event/live/epic7/guide/";
 const ELEMENTS = [["fire", "Fire"], ["ice", "Ice"], ["wind", "Earth"], ["light", "Light"], ["dark", "Dark"]];
@@ -39,13 +40,16 @@ const store = {
   set(k, v) { try { localStorage.setItem("e7." + k, JSON.stringify(v)); } catch { /* private mode: lasts until the tab closes */ } },
 };
 
-let heroes, byCode, engine, gear, tiers, meta, kits;
+let heroes, byCode, engine, gear, tiers, meta, kits, bench;
 let server = store.get("server", FOUNDRY);
 if (!SERVERS[server]) server = FOUNDRY;
 // Each server is its own account, so each has its own list of heroes I don't have.
 const loadMissing = () => new Set(store.get("missing." + server, store.get("missing", [])));
 const saveMissing = () => store.set("missing." + server, [...missing]);
 let missing = loadMissing();
+// What my heroes wear on this server: { code: { gs: gear score of six pieces, spd } }.
+const loadWorn = () => store.get("worn." + server, {});
+let worn = loadWorn();
 let element = null;
 let draft = store.get("draft", null) || fresh();
 
@@ -152,13 +156,23 @@ function clashes(code, mine, foes) {
   }
   return notes;
 }
+// Named patterns with heroes I already picked: the best one, and the worst one if any.
+function patterns(code, mine) {
+  const found = mine.filter(c => c !== code).map(c => [c, engine.pair(code, c)]).filter(x => x[1]).sort((a, b) => b[1].bonus - a[1].bonus), notes = [];
+  const say = ([c, p], word, way) => `${word} your ${nameOf(c)}: ${pct(p.w / p.n)} wins together (${p.n.toLocaleString()} games), about ${Math.round(100 * Math.abs(p.bonus))} points ${way} than you would expect.`;
+  if (found[0]?.[1].bonus > 0) notes.push([false, say(found[0], "Great with", "better")]);
+  if (found.at(-1)?.[1].bonus < 0) notes.push([true, say(found.at(-1), "Works badly with", "worse")]);
+  return notes;
+}
+const buildNote = code => worn[code] ? `Your build: ${worn[code].gs} gear score${worn[code].spd ? `, ${worn[code].spd} speed` : ""}.` : null;
 const noteLines = notes => notes.map(([bad, text]) => el("p", { class: bad ? "clash bad" : "clash" }, text));
 
 function pickCard(p, takable) {
   const why = p.reason.replace(/\{(\w+)\}/g, (_, c) => nameOf(c));
   return el("div", { class: "pick" },
     el("button", { class: "face", "aria-label": nameOf(p.code), title: nameOf(p.code), onclick: () => place(p.code) }, face(p.code)),
-    el("div", {}, el("p", { class: "name" }, nameOf(p.code), lowBadge(p.n)), el("p", { class: "why" }, why), ...noteLines(clashes(p.code, team("me"), team("foe"))),
+    el("div", {}, el("p", { class: "name" }, nameOf(p.code), lowBadge(p.n)), el("p", { class: "why" }, why), ...noteLines([...patterns(p.code, team("me")), ...clashes(p.code, team("me"), team("foe"))]),
+      buildNote(p.code) ? el("p", { class: worn[p.code].gs < 300 ? "clash bad" : "kit" }, buildNote(p.code) + (worn[p.code].gs < 300 ? " That is weak for RTA." : "")) : null,
       kitText(p.code) ? el("p", { class: "kit" }, kitText(p.code)) : null),
     el("div", { class: "rate" }, el("b", {}, p.n ? pct(p.w / p.n) : "–"), el("span", {}, `${p.n.toLocaleString()} games`)),
     el("div", { class: "foot" }, gearLine(p.code), el("div", { class: "acts" },
@@ -270,7 +284,6 @@ function render() {
 const plain = s => s.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N}]/gu, "");
 let gridButtons;
 function buildGrid() {
-  const games = c => { const i = engine.index.get(c); return i === undefined ? 0 : engine.m.picked[0][i] + engine.m.picked[1][i]; };
   const sorted = [...heroes].sort((a, b) => games(b.code) - games(a.code) || a.name.localeCompare(b.name));
   gridButtons = sorted.map(h => {
     const b = el("button", { class: "hero", style: color(h.code), title: [h.name, kitText(h.code)].filter(Boolean).join(": "), onclick: () => place(h.code) }, face(h.code), el("span", { class: "label" }, h.name));
@@ -318,7 +331,67 @@ function renderTiers() {
 }
 
 // ---- my heroes
+const verdict = ({ overall: r, usable }) => usable < 8 ? `Too few built heroes for RTA yet (${usable})` : r >= 85 ? "Top 100 level on paper" : r >= 70 ? "Close to the top 100 on paper" : r >= 50 ? "Behind the top 100, but you can win games" : r >= 30 ? "Well behind the top 100" : "Not ready for top-100 teams yet";
+
+function part(name, value, text) {
+  return el("div", { class: "part" }, el("div", {}, el("span", {}, name), el("span", {}, value === null ? "–" : `${Math.round(value)}/100`)),
+    el("div", { class: "bar" }, el("i", { style: `width:${Math.round(value ?? 0)}%` })), el("p", {}, text));
+}
+
+function renderRating() {
+  const box = $("rating"), r = rate(engine, has, worn, bench), place = server === FOUNDRY ? "the Foundry top 100" : "the top 100";
+  if (!r.built.length) {
+    box.replaceChildren(el("h2", {}, "My RTA rating"), el("p", { class: "note" }, "Import gear.txt or add gear by hand to see how your roster compares with top teams."));
+    return;
+  }
+  const level = engine.m.speed, f = r.fastest, list = r.missing.map(h => nameOf(h.code)).join(", ");
+  const gearText = `${r.ready} hero${r.ready === 1 ? "" : "es"} with ${bench.gearMin}+ gear score, the least that counts as a strong build. Usual among the best builds in the world: ${bench.gearBest}. Counts your ten best; empty places count as zero.`;
+  const speedText = !f ? "No speeds known yet." : !level ? `Your fastest is ${nameOf(f.code)} with ${f.spd}. No turn order data for this server yet.`
+    : `Your fastest is ${nameOf(f.code)} with ${f.spd}. In a typical top-100 fight the fastest hero has roughly ${level.half}, estimated from who moved first and by how much.`;
+  const weak = r.built.filter(h => h.typical || h.gs < bench.gearMin).slice().sort((a, b) => games(b.code) - games(a.code)).find(h => h.gs < bench.gearMin);
+  box.replaceChildren(el("h2", {}, "My RTA rating"),
+    el("div", { class: "score" }, el("b", {}, String(Math.round(r.overall))), el("span", {}, verdict(r))),
+    el("p", { class: "note" }, `Out of 100, compared with ${place}. This is the site's own scale, not an official rank, and it can't see skill. The game doesn't publish top players' gear, so yours is compared with the best builds in Fribbels' library.`),
+    el("div", { class: "parts" },
+      part("Heroes", r.heroes, `You own the heroes behind ${pct(r.heroes / 100)} of the picks in top-100 fights.${list ? ` Most useful ones you lack: ${list}.` : ""}`),
+      part("Gear", r.gear, gearText), part("Speed", r.speed, speedText)),
+    weak ? el("p", {}, `Fix first: ${nameOf(weak.code)}. It is one of the most picked heroes you own, but its gear score is only ${weak.gs}.`) : null,
+    r.ready < 13 ? el("p", {}, `Aim for 13 built heroes: up to 8 can be banned or taken before your last pick.`) : null,
+    el("table", { class: "builds" }, el("tr", {}, ...["Hero", "Gear score", "Speed", "Usual speed"].map(t => el("th", {}, t))),
+      ...r.built.slice(0, 20).map(h => el("tr", {}, el("td", {}, face(h.code), nameOf(h.code)), el("td", { class: h.gs < bench.gearMin ? "clash bad" : "" }, String(h.gs)), el("td", {}, String(h.spd ?? "–")), el("td", {}, String(h.typical ?? "–"))))));
+}
+
+function renderTeams() {
+  const strong = Object.values(worn).filter(g => g.gs >= 300).length >= 8, ok = c => has(c) && onServer(c) && (!strong || worn[c]?.gs >= 300);
+  const best = bestTeams(engine, ok), often = engine.m.codes.filter((c, i) => engine.m.prebanRate[i] >= 0.5 && has(c));
+  const duo = engine.m.pairs.filter(([a, b, , , , bonus]) => bonus > 0 && ok(a) && ok(b)).slice(0, 8);
+  const good = team => team.flatMap((a, i) => team.slice(i + 1).map(b => [a, b, engine.pair(a, b)])).filter(x => x[2]?.bonus > 0).sort((x, y) => y[2].bonus - x[2].bonus).slice(0, 3);
+  $("teams").replaceChildren(el("h2", {}, "Best teams for my roster"),
+    el("p", { class: "note" }, `${strong ? "Only heroes with 300+ gear score. " : ""}Built from how strong each hero is and how well every pair works together.${often.length ? ` Left out because they are banned before most drafts: ${often.map(nameOf).join(", ")}.` : ""}`),
+    ...(best.length ? best.map(team => el("div", { class: "lineup-box" },
+      el("div", { class: "lineup" }, ...team.map(c => el("figure", {}, face(c), nameOf(c)))),
+      ...good(team).map(([a, b, p]) => el("p", { class: "clash" }, `${nameOf(a)} + ${nameOf(b)}: ${pct(p.w / p.n)} wins together (${p.n.toLocaleString()} games)`)))) : [el("p", { class: "note" }, "Not enough heroes with match data. Switch more heroes on below.")]),
+    ...(duo.length ? [el("h2", { style: "margin-top:16px" }, "Pairs that work really well"), ...duo.map(([a, b, n, w, expected]) => el("p", {}, `${nameOf(a)} + ${nameOf(b)}: ${pct(w / n)} wins together (${n.toLocaleString()} games), ${pct(expected)} expected`))] : []));
+}
+
+const games = c => { const i = engine.index.get(c); return i === undefined ? 0 : engine.m.picked[0][i] + engine.m.picked[1][i]; };
+function saveWorn() { store.set("worn." + server, worn); }
+
+function addGear(e) {
+  e.preventDefault();
+  const name = plain($("gear-hero").value), h = heroes.find(x => plain(x.name) === name), gs = Math.round(+$("gear-gs").value), spd = Math.round(+$("gear-spd").value);
+  if (!h) { $("gear-note").textContent = "I don't know that hero. Pick a name from the list."; return; }
+  worn[h.code] = { gs, spd };
+  missing.delete(h.code);
+  saveWorn(); saveMissing();
+  $("gear-note").textContent = `Saved ${h.name}.`;
+  $("gear-form").reset();
+  renderRoster();
+}
+
 function renderRoster() {
+  renderRating();
+  renderTeams();
   const q = plain($("roster-search").value);
   const pool = heroes.filter(h => onServer(h.code));
   $("roster-title").textContent = `Heroes I have on ${SERVERS[server]} (${pool.filter(h => has(h.code)).length} of ${pool.length})`;
@@ -337,17 +410,21 @@ export function readGear(text, list) {
     const code = codes.has(r?.code) ? r.code : names.get(plain(String(r?.name ?? "")));
     if (code) owned.add(code); else unknown.add(String(r?.name ?? "unnamed"));
   }
-  return { owned, unknown };
+  const codeOf = r => codes.has(r?.code) ? r.code : names.get(plain(String(r?.name ?? "")));
+  return { owned, unknown, codeOf };
 }
 
 async function importGear(file) {
   const note = $("import-note");
   try {
-    const { owned, unknown } = readGear(await file.text(), heroes);
+    const text = await file.text(), { owned, unknown, codeOf } = readGear(text, heroes);
     if (!owned.size) throw new Error("no match");
     missing = new Set(heroes.map(h => h.code).filter(c => !owned.has(c)));
     saveMissing();
-    note.textContent = `Imported ${owned.size} heroes.` + (unknown.size ? ` Not recognised: ${[...unknown].slice(0, 8).join(", ")}${unknown.size > 8 ? "…" : ""}.` : "");
+    worn = wornGear(JSON.parse(text.replace(/^\uFEFF/, "")), codeOf, bench.base);
+    saveWorn();
+    const dressed = Object.keys(worn).length;
+    note.textContent = `Imported ${owned.size} heroes, ${dressed ? `${dressed} of them with gear` : "but no gear they wear. Export again with gear equipped, or add it by hand"}.` + (unknown.size ? ` Not recognised: ${[...unknown].slice(0, 8).join(", ")}${unknown.size > 8 ? "…" : ""}.` : "");
     renderRoster();
   } catch {
     note.textContent = "Couldn't read heroes from that file. Export gear.txt from Fribbels again with heroes included; your list was not changed.";
@@ -374,6 +451,7 @@ function about() {
       : `Built from ${here.matches.toLocaleString()} matches of the top 100 players on Global, Korea, Asia, Japan and Europe, ${here.oldest.slice(0, 10)} to ${here.newest.slice(0, 10)}. These servers play each other, so they share the same advice.`),
     t.engine.top5.win_rate !== null && t.simple.top5.win_rate !== null ? el("p", {}, `Tested on the newest ${t.test.toLocaleString()} matches. ${line("This engine", t.engine)} ${line("Highest win rate only", t.simple)}`) : null,
     here.plan ? el("p", {}, `Attack target tested on the newest ${here.plan.test.toLocaleString()} fights: teams that focused it won ${pct(here.plan.focused.win_rate)}, the others ${pct(here.plan.not.win_rate)}.`) : null,
+    here.pairs?.good.win_rate ? el("p", {}, `Pairs it calls great won ${pct(here.pairs.good.win_rate)} of newer games it hadn't seen, where ${pct(here.pairs.good.expected)} was expected. Groups of three were left out: their good results turned out to be luck.`) : null,
     el("p", {}, "Kit notes cover the heroes picked on Foundry. They explain picks and warn you, but don't change the order: in tests they made it no better, because match results already show what kits do."),
     el("p", {}, "It only recommends picks and never touches the game. Not affiliated with Smilegate. Images belong to Smilegate and load from the official site."));
 }
@@ -399,7 +477,9 @@ async function changeServer(id) {
     server = id;
     store.set("server", id);
     missing = loadMissing();
+    worn = loadWorn();
     $("f-server").value = id;
+    $("gear-note").textContent = "";
     $("import-note").textContent = "";
     about();
     buildGrid();
@@ -413,7 +493,7 @@ async function changeServer(id) {
 }
 
 async function start() {
-  try { [heroes, tiers, meta, kits, [engine, gear]] = await Promise.all([...["heroes", "tiers", "meta", "kits"].map(load), advisor(server)]); }
+  try { [heroes, tiers, meta, kits, bench, [engine, gear]] = await Promise.all([...["heroes", "tiers", "meta", "kits", "benchmarks"].map(load), advisor(server)]); }
   catch (e) {
     console.error(e);
     document.querySelectorAll(".page").forEach(p => p.hidden = true);
@@ -450,6 +530,8 @@ async function start() {
   });
   for (const id of ["f-server", "f-season", "f-side", "f-low"]) $(id).addEventListener("change", renderTiers);
   $("roster-search").addEventListener("input", renderRoster);
+  $("gear-form").addEventListener("submit", addGear);
+  $("hero-names").append(...heroes.map(h => el("option", { value: h.name })));
   $("all-on").addEventListener("click", () => { missing.clear(); saveMissing(); renderRoster(); });
   $("gearfile").addEventListener("change", e => { const f = e.target.files[0]; if (f) importGear(f); e.target.value = ""; });
 
