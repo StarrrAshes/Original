@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 import numpy as np
 
 import backtest
+import patterns
 import plan
 from engine import ROOT, Table, block, discount, known, load_matches, train
 
@@ -40,7 +41,7 @@ def pack(matrix, scale):
     return base64.b64encode(whole.astype("<i2").tobytes()).decode()
 
 
-def model_file(t, model, fights, keep=()):
+def model_file(t, model, matches, fights, keep=()):
     H, rows = t.H, np.arange(t.M)
     b1, b2, b3, b4 = model.beta
     g1, g2 = model.gamma
@@ -82,6 +83,8 @@ def model_file(t, model, fights, keep=()):
 
     return {
         "plan": plan.learn(fights) if len(fights) >= ENOUGH_FIGHTS else None,
+        "speed": patterns.speed_level(fights, read("benchmarks.json")["slow"]),
+        "pairs": patterns.pairs(matches),
         "codes": t.heroes, "keep": {**{c: float(k) for c, k in zip(t.heroes, t.keep) if k < 1}, **dict(keep)},
         "base": r(b1 * model.base), "risk": r(model.ban_rate), "banned": r(b4 * model.banned),
         "prior": r(model.prior), "presence": r(presence), "prebanRate": r(preban_rate), "strength": r(model.p),
@@ -239,14 +242,15 @@ def main():
     gear = gear_file(rest, artifacts)
 
     fought = [[m for m in part if m["fight"]] for part in (rest, here)]
-    main_file, foundry_file = model_file(t, model, fought[0]), model_file(foundry, f_model, fought[1], missing)
+    main_file, foundry_file = model_file(t, model, rest, fought[0]), model_file(foundry, f_model, here, fought[1], missing)
 
     def about(part, test, fights):
-        return {"matches": len(part), "oldest": part[0]["date"], "newest": part[-1]["date"], "test": test,
+        return {"matches": len(part), "oldest": part[0]["date"], "newest": part[-1]["date"], "test": test, "pairs": patterns.test(part),
                 "plan": plan.test(fights) if len(fights) >= ENOUGH_FIGHTS else None}
 
     files = {
         "heroes.json": heroes,
+        "benchmarks.json": {k: v for k, v in read("benchmarks.json").items() if k != "about"},
         "kits.json": {k: v for k, v in read("kits.json").items() if k != "about"},
         "model.json": main_file,
         "gear.json": gear,

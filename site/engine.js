@@ -26,6 +26,12 @@ export class Engine {
     for (const k of ["withN", "withW", "vsN", "vsW"]) this[k] = unpack(m[k], 1);
   }
 
+  // A named pattern between two heroes: { n, w, expected, bonus }, or undefined.
+  pair(a, b) {
+    this.pairMap ??= new Map(this.m.pairs.map(([x, y, n, w, expected, bonus]) => [x < y ? x + y : y + x, { n, w, expected, bonus }]));
+    return this.pairMap.get(a < b ? a + b : b + a);
+  }
+
   ids(codes) { return codes.map(c => this.index.get(c)).filter(i => i !== undefined); }
 
   games(i, side) {

@@ -103,6 +103,17 @@ code { font-size: .92em; }
 .hero.off img { filter: grayscale(1); opacity: .35; } .hero.off .label { color: var(--soft); text-decoration: line-through; }
 .noface { display: grid; place-items: center; font-weight: 600; color: var(--soft); font-size: 16px; }
 
+.filters input[type=number], .filters input[list] { min-height: 40px; padding: 0 12px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); }
+.filters input[type=number] { width: 150px; } .filters input[list] { flex: 1 1 180px; min-width: 0; }
+.score { display: flex; gap: 16px; align-items: baseline; margin: 8px 0 4px; } .score b { font-size: 34px; font-weight: 700; line-height: 1; } .score span { font-size: 17px; font-weight: 600; }
+.parts { display: grid; gap: 12px; margin: 14px 0; max-width: 72ch; }
+.part > div:first-child { display: flex; justify-content: space-between; font-weight: 600; }
+.bar { height: 6px; margin: 5px 0; background: var(--raised); border-radius: 3px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--mine); }
+.part p { margin: 0; color: var(--soft); font-size: 14px; }
+.builds { width: 100%; max-width: 620px; border-collapse: collapse; font-size: 14px; } .builds th { text-align: left; font-weight: 500; color: var(--soft); }
+.builds td, .builds th { padding: 6px 10px 6px 0; border-top: 1px solid var(--line); } .builds img, .builds .noface { width: 32px; height: 32px; border-radius: 6px; vertical-align: middle; margin-right: 8px; } .builds .noface { display: inline-grid; }
+.lineup { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 6px; } .lineup figure { margin: 0; width: 72px; text-align: center; font-size: 12px; line-height: 1.2; } .lineup img, .lineup .noface { width: 56px; height: 56px; border-radius: 8px; margin: 0 auto 3px; display: block; } .lineup .noface { display: grid; }
+.lineup-box { padding: 12px 0; border-top: 1px solid var(--line); } .lineup-box p { margin: 2px 0; }
 .card { padding: 4px 0 24px; } .card p { margin: 4px 0 12px; }
 .note { color: var(--soft); font-size: 14px; margin: 0 0 14px; }
 .file { display: inline-flex; align-items: center; position: relative; }

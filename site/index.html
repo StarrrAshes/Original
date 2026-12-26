@@ -64,9 +64,23 @@
 <main id="roster" class="page" hidden>
   <section class="card">
     <h2>Import from Fribbels</h2>
-    <p>Choose your <code>gear.txt</code>. It is read in this browser and never uploaded.</p>
+    <p>Choose your <code>gear.txt</code>. Your heroes and the gear they wear are read in this browser and never uploaded.</p>
     <label class="file">Choose gear.txt<input type="file" id="gearfile" accept=".txt,.json,application/json,text/plain"></label>
     <p id="import-note" class="note" aria-live="polite"></p>
+  </section>
+  <section class="card" id="rating" aria-live="polite"></section>
+  <section class="card" id="teams"></section>
+  <section class="card">
+    <h2>Add gear by hand</h2>
+    <p class="note">No gear.txt? Type a hero's speed and the gear scores of its six pieces added up.</p>
+    <form class="filters" id="gear-form">
+      <input list="hero-names" id="gear-hero" placeholder="Hero" aria-label="Hero" autocomplete="off" required>
+      <datalist id="hero-names"></datalist>
+      <input id="gear-spd" type="number" min="60" max="450" placeholder="Speed" aria-label="Speed" required>
+      <input id="gear-gs" type="number" min="0" max="700" placeholder="Total gear score" aria-label="Total gear score" required>
+      <button>Add</button>
+    </form>
+    <p id="gear-note" class="note" aria-live="polite"></p>
   </section>
   <section class="card">
     <h2 id="roster-title">Heroes I have</h2>
